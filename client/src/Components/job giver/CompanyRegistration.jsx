@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import axios from "axios";
+import { Context } from "../../Context";
 
 const CompanyRegistration = () => {
+  const { getCompToken } = useContext(Context);
   const [form, setForm] = useState({
     companyName: "",
     email: "",
@@ -19,10 +21,14 @@ const CompanyRegistration = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("/company/register", form);
-      setMessage(res.data.message);
+      const res = await axios.post(
+        `http://localhost:2000/company/Registration`,
+        form
+      );
+      setMessage(res.data.company);
+      getCompToken(res.data.token);
     } catch (err) {
-      setMessage(err.response?.data?.message || "Registration failed");
+      setMessage(err.response?.data?.company || "Registration failed");
     }
   };
 

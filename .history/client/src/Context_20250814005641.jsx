@@ -1,0 +1,43 @@
+import axios from "axios";
+
+import { useContext, createContext,useEffect, useState } from "react";
+
+export const Context = createContext();
+
+const ContextProvider = ({ children }) => {
+  const [token, setToken] = useState(localStorage.getItem("token"));
+  const [company,setCompany] = useState("") 
+  const Authentication = "Bearer" + token;
+  const getCompToken = async (token) => {
+    try {
+      if (!token) {
+        console.log("Token is missing");
+        return;
+      }
+      setToken("Bearer" + token);
+      localStorage.setItem("token", "Bearer" + token);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const getComapny = async () => {
+    try {
+      const response = await axios.get(`http://localhost:2000/company/getComp`, {
+        headers: {
+          Authorization: Authentication,
+        },
+      });
+      setCompany(response.data)
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  useEffect(()=>{
+getComapny()
+  },[token])
+  return(<Context.Provider value={{ Authentication, getCompToken ,company}}>
+    {children}
+  </Context.Provider>;)
+};
+export default ContextProvider;

@@ -1,0 +1,56 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+
+const Applied = () => {
+  const [appliedUsers, setAppliedUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Replace with your actual API endpoint
+    axios
+      .get("/company/applied-users")
+      .then((res) => {
+        setAppliedUsers(res.data.users || []);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+  if (appliedUsers.length === 0) return <p>No job seekers have applied yet.</p>;
+
+  return (
+    <div
+      style={{
+        maxWidth: 700,
+        margin: "40px auto",
+        background: "#fff",
+        borderRadius: 16,
+        boxShadow: "0 2px 16px rgba(0,0,0,0.07)",
+        padding: 32,
+      }}
+    >
+      <h2 style={{ color: "#4f8cff", marginBottom: 20 }}>
+        Job Seekers Who Applied
+      </h2>
+      <ul>
+        {appliedUsers.map((user) => (
+          <li
+            key={user._id}
+            style={{
+              marginBottom: 18,
+              padding: 10,
+              borderBottom: "1px solid #eee",
+            }}
+          >
+            <strong>{user.name}</strong> <br />
+            <span>Email: {user.email}</span> <br />
+            <span>Phone: {user.phone || "N/A"}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default Applied;

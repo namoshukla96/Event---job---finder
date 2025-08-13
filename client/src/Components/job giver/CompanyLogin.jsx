@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { Context } from "../../Context";
 
 const CompanyLogin = () => {
+  const { getCompToken } = useContext(Context);
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -15,14 +17,13 @@ const CompanyLogin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("/company/login", form);
-      setMessage(res.data.message || "Login successful");
-      // You can store the token: localStorage.setItem("token", res.data.token);
+      const res = await axios.post(`http://localhost:2000/company/Login`, form);
+      setMessage(res.data.exists);
+      getCompToken(res.data.token);
     } catch (err) {
-      setMessage(err.response?.data?.message || "Login failed");
+      setMessage(err.response?.data?.exists || "Login failed");
     }
   };
-
   return (
     <div style={{ maxWidth: 400, margin: "auto" }}>
       <h2>Company Login</h2>
