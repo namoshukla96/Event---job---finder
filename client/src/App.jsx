@@ -1,5 +1,5 @@
 import React from "react";
-import CompanyRegistration from "./job giver/CompanyRegistration";
+import CompanyRegistration from "./Components/job giver/CompanyRegistration";
 
 function App() {
   return (
