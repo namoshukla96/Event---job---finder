@@ -1,16 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
+import { Context } from "../../Context";
 
 const YourJobs = () => {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const { id } = useParams();
-
+  const { Authentication } = useContext(Context);
   useEffect(() => {
     // Replace with your actual API endpoint
     axios
-      .get(`http://localhost:2000/company/getCompAllJobs/${id}`)
+      .get(`http://localhost:2000/company/getCompAllJobs/${id}`, {
+        headers: { Authorization: Authentication },
+      })
       .then((res) => {
         setJobs(res.data || []);
         setLoading(false);

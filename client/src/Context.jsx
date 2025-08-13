@@ -6,18 +6,35 @@ export const Context = createContext();
 
 const ContextProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem("token"));
+const [userToken, setUserToken] = useState(localStorage.getItem("Usertoken"));
   const [company, setCompany] = useState({});
   const [allComp, setAllComp] = useState([]);
+  const [user,setUser]= useState({})
   const Authentication = "Bearer" + token;
+  const UserAuthentication = "Bearer" + userToken;
+
   const getCompToken = async (token) => {
     try {
       if (!token) {
         console.log("Token is missing");
         return;
       }
-      const bearerToken = "Bearer " + newToken;
+      const bearerToken = "Bearer " + token;
       setToken(bearerToken);
       localStorage.setItem("token", bearerToken);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const getUserToken = async (token) => {
+    try {
+      if (!token) {
+        console.log("Token is missing");
+        return;
+      }
+      const bearerToken = "Bearer " + token;
+      setUserToken(bearerToken);
+      localStorage.setItem("Usertoken", bearerToken);
     } catch (error) {
       console.log(error);
     }
@@ -45,11 +62,41 @@ const ContextProvider = ({ children }) => {
       setAllComp(res.data);
     } catch (error) {}
   };
+const userdata = async ()=>{
+    try {
+        const res = await axios.get( 
+      `http://localhost:2000/user/getUser`,
+     
+       { headers:{Authorization:UserAuthentication}
+      }
+)
+    } catch (error) {
+        
+    }
+}
+  const acceptUser = async () => {
+    const res = await axios.put(
+      `http://localhost:2000/company/acceptUser/${id}`,
+      userId:user._id,{
+        headers:{Authorization:Authentication}
+      }
+    );
+  };
+  const rejectUser =async () => {
+     const res = await axios.put(
+      `http://localhost:2000/company/rejectUser/${id}`,
+      userId:user._id,{
+        headers:{Authorization:Authentication}
+      }
+    );
+  }
+
+  
   useEffect(() => {
     getComapny();
   }, [token]);
   return (
-    <Context.Provider value={{ Authentication, getCompToken, company }}>
+    <Context.Provider value={{ Authentication, getCompToken, company,user }}>
       {children}
     </Context.Provider>
   );

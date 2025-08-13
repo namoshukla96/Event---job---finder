@@ -1,7 +1,10 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import axios from "axios";
+import { useParams } from "react-router-dom";
+import { Context } from "../../Context";
 
 const CreateJob = () => {
+  const { Authentication } = useContext(Context);
   const [form, setForm] = useState({
     jobName: "",
     jobType: "",
@@ -15,6 +18,7 @@ const CreateJob = () => {
     // company: will be set from logged-in company, not from form
   });
   const [message, setMessage] = useState("");
+  const { id } = useParams();
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -28,7 +32,15 @@ const CreateJob = () => {
         ...form,
         Skills: form.Skills.split(",").map((s) => s.trim()),
       };
-      const res = await axios.post("/job/create", payload);
+      const res = await axios.post(
+        `http://localhost:2000/job/careteJob/${id}`,
+        payload,
+        {
+          headers: {
+            Authorization: Authentication,
+          },
+        }
+      );
       setMessage(res.data.message || "Job created successfully");
     } catch (err) {
       setMessage(err.response?.data?.message || "Job creation failed");
