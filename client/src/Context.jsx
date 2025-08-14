@@ -9,6 +9,8 @@ const ContextProvider = ({ children }) => {
   const [userToken, setUserToken] = useState(localStorage.getItem("Usertoken"));
   const [company, setCompany] = useState({});
   const [allComp, setAllComp] = useState([]);
+  const [job, setJob] = useState({});
+  const [alljobs, setAllJobs] = useState([]);
   const [user, setUser] = useState({});
   const Authentication = "Bearer" + token;
   const UserAuthentication = "Bearer" + userToken;
@@ -90,6 +92,43 @@ const ContextProvider = ({ children }) => {
     );
   };
 
+  const delJob = async () => {
+    try {
+      const res = await axios.delete(`http://localhost:2000/job/delJob/${id}`, {
+        headers: { Authorization: Authentication },
+      });
+      console.log("job deleted successfully");
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const getJob = async () => {
+    try {
+      const res = await axios.get(`http://localhost:2000/job/getById/${id}`);
+      setJob(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const AllJobs = async () => {
+    try {
+      const res = await axios.get(`http://localhost:2000/job/AllJobs/${id}`);
+      setAllJobs(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const applyJob = async () => {
+    try {
+      const res = await axios.put(`http://localhost:2000/job/applyJob/${id}`, {
+        userId: user._id,
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
   useEffect(() => {
     getComapny();
   }, [token]);

@@ -5,7 +5,7 @@ const CompAuth = require("../middleware/companyMiddleware")
 const userAuth = require("../middleware/userMiddleware")
 
 router.route("/createJob/:company").post(CompAuth,controllers.job)
-router.route("/applyJob/:id").post(controllers.applyJob)
+router.route("/applyJob/:id").put(controllers.applyJob)
 router.route("/UpdateJob/:id").put(CompAuth,controllers.UpdateJob)
 router.route("/delJob/:id").delete(CompAuth,controllers.delJob)
 router.route("/getById/:id").get(controllers.getById)
