@@ -1,29 +1,36 @@
 "use client";
 import React from "react";
 
-const dummyJobs = Array.from({ length: 20 }, (_, i) => ({
-  id: i + 1,
-  title: `Event Coordinator ${i + 1}`,
-  company: `Company ${i + 1}`,
-  skills: ["Event Planning", "Vendor Management"],
-}));
-
 export default function AllJobs() {
+  const [alljobs, setAllJobs] = useState([]);
+  const AllJobs = async () => {
+    try {
+      const res = await axios.get(`http://localhost:2000/job/AllJobs/${id}`);
+      setAllJobs(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <div className="space-y-4 mt-6">
       <h2 className="text-xl font-semibold text-white">
         📋 Event Management Jobs
       </h2>
-      {dummyJobs.map((job) => (
+      {alljobs.map((job) => (
         <div
           key={job.id}
           className="bg-white/10 border border-white p-4 rounded-md"
         >
-          <h3 className="text-white font-bold">{job.title}</h3>
-          <p className="text-gray-300">Company: {job.company}</p>
-          <p className="text-gray-400 text-sm">
-            Skills: {job.skills.join(", ")}
-          </p>
+          <div style={jobTitleStyle}>{job.jobName}</div>
+          <div style={companyStyle}>{job.company}</div>
+          <div style={companyStyle}>{job.jobType}</div>
+          <div style={companyStyle}>{job.Skills.join(",")}</div>
+          <div style={companyStyle}>{job.Salary}</div>
+          <div style={companyStyle}>{job.Location}</div>
+          <div style={companyStyle}>{job.numberOfOpening}</div>
+          <div style={companyStyle}>{job.requirements}</div>
+
+          <div style={dateStyle}>Dead Line{job.deadline}</div>
         </div>
       ))}
     </div>
