@@ -1,58 +1,43 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import axios from "axios";
+import { Context } from "../../Context";
+import Navbar from "./Navbar";
 
 const CompanyLanding = () => {
-  const [company, setCompany] = useState(null);
+  const [company, setCompany] = useState({});
+  const { Authentication } = useContext(Context);
 
   useEffect(() => {
     axios
-      .get("/company/profile")
-      .then((res) => setCompany(res.data.company))
+      .get(`http://localhost:2000/company/getComp`, {
+        headers: {
+          Authorization: Authentication,
+        },
+      })
+      .then((res) => setCompany(res.data))
       .catch(() => setCompany(null));
   }, []);
 
   return (
-    <div
-      style={{
-        fontFamily: "Segoe UI, sans-serif",
-        background: "#f7f9fc",
-        minHeight: "100vh",
-      }}
-    >
+    <div className="font-sans w-screen bg-gradient-to-br from-[#f9fbfd] to-[#eef3f9] min-h-screen">
+      <Navbar />
       {/* Hero Section */}
-      <div
-        style={{
-          background: "linear-gradient(90deg, #4f8cff 0%, #38c6fa 100%)",
-          color: "#fff",
-          padding: "60px 0",
-          textAlign: "center",
-          boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
-        }}
-      >
-        <h1 style={{ fontSize: "2.8rem", marginBottom: 10 }}>
+      <div className="bg-gradient-to-r from-blue-500 to-cyan-400 text-white py-20 text-center shadow-lg">
+        <h1 className="text-4xl md:text-5xl font-bold mb-4">
           {company ? company.companyName : "Welcome to Our Company"}
         </h1>
-        <p style={{ fontSize: "1.2rem", maxWidth: 600, margin: "0 auto" }}>
+        <p className="text-lg md:text-xl max-w-2xl mx-auto opacity-90">
           {company
             ? company.about
             : "Discover opportunities, connect with talent, and grow your business with us."}
         </p>
+
         {company && company.website && (
           <a
             href={company.website}
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              display: "inline-block",
-              marginTop: 20,
-              padding: "10px 28px",
-              background: "#fff",
-              color: "#4f8cff",
-              borderRadius: 25,
-              fontWeight: 600,
-              textDecoration: "none",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
-            }}
+            className="inline-block mt-6 px-8 py-3 bg-white text-blue-600 font-semibold rounded-full shadow-md hover:shadow-lg hover:bg-blue-50 transition"
           >
             Visit Website
           </a>
@@ -60,58 +45,62 @@ const CompanyLanding = () => {
       </div>
 
       {/* Company Info Section */}
-      <div
-        style={{
-          maxWidth: 700,
-          margin: "40px auto",
-          background: "#fff",
-          borderRadius: 16,
-          boxShadow: "0 2px 16px rgba(0,0,0,0.07)",
-          padding: 32,
-        }}
-      >
+      <div className="max-w-5xl mx-auto mt-12 p-8 bg-white rounded-2xl shadow-xl">
         {company ? (
           <>
-            <h2 style={{ color: "#4f8cff", marginBottom: 20 }}>
+            <h2 className="text-2xl font-bold text-blue-600 mb-6">
               Company Details
             </h2>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "30px" }}>
-              <div>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="space-y-3">
                 <p>
-                  <strong>Email:</strong> {company.email}
+                  <strong className="text-gray-700">📧 Email:</strong>{" "}
+                  {company.email}
                 </p>
                 <p>
-                  <strong>Phone:</strong> {company.phone}
+                  <strong className="text-gray-700">📞 Phone:</strong>{" "}
+                  {company.phone}
                 </p>
                 <p>
-                  <strong>Website:</strong> {company.website || "N/A"}
+                  <strong className="text-gray-700">🌐 Website:</strong>{" "}
+                  {company.website || "N/A"}
                 </p>
               </div>
               <div>
                 <p>
-                  <strong>About:</strong> {company.about}
+                  <strong className="text-gray-700">📖 About:</strong>{" "}
+                  {company.about}
                 </p>
               </div>
             </div>
-            <hr style={{ margin: "30px 0" }} />
-            <h3 style={{ color: "#38c6fa" }}>Jobs Posted</h3>
-            <ul style={{ paddingLeft: 20 }}>
-              {company.jobs && company.jobs.length > 0 ? (
-                company.jobs.map((job) => (
-                  <li key={job._id} style={{ marginBottom: 8 }}>
-                    <span style={{ fontWeight: 500 }}>{job.jobName}</span>{" "}
-                    &mdash; {job.Location}
+
+            <hr className="my-8 border-gray-200" />
+
+            <h3 className="text-xl font-semibold text-cyan-600 mb-4">
+              🚀 Jobs Posted
+            </h3>
+            {company.jobs && company.jobs.length > 0 ? (
+              <ul className="space-y-3">
+                {company.jobs.map((job) => (
+                  <li
+                    key={job._id}
+                    className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg shadow-sm hover:shadow-md transition"
+                  >
+                    <span className="font-medium text-gray-800">
+                      {job.jobName}
+                    </span>{" "}
+                    <span className="text-gray-600">— {job.Location}</span>
                   </li>
-                ))
-              ) : (
-                <li>No jobs posted yet.</li>
-              )}
-            </ul>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-gray-500 italic">No jobs posted yet.</p>
+            )}
           </>
         ) : (
-          <p style={{ textAlign: "center", color: "#888" }}>
-            Loading company info...
-          </p>
+          <div className="text-center py-12 text-gray-500">
+            <p className="animate-pulse">Loading company info...</p>
+          </div>
         )}
       </div>
     </div>

@@ -1,86 +1,61 @@
 "use client";
-import React, { useContext, useState } from "react";
-import { Context } from "../../Context";
+import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import axios from "axios";
 
 export default function UserApplied() {
-  const [appliedjobs, setAppliedJobs] = useState([]);
-
+  const [appliedJobs, setAppliedJobs] = useState([]);
   const { id } = useParams();
-  const AppliedJobs = async () => {
-    try {
-      const res = await axios.get(
-        `http://localhost:2000/user/getAplliedAllJobs/${id}`
-      );
-      setAllJobs(res.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
 
-  const pageStyle = {
-    minHeight: "100vh",
-    backgroundColor: "black",
-    color: "white",
-    padding: "16px",
-    fontFamily: "Arial, sans-serif",
-  };
-
-  const headerStyle = {
-    fontSize: "20px",
-    fontWeight: "bold",
-    marginBottom: "16px",
-    borderBottom: "1px solid white",
-    paddingBottom: "8px",
-  };
-
-  const jobCardStyle = {
-    backgroundColor: "#1a1a1a",
-    padding: "16px",
-    marginBottom: "12px",
-    borderRadius: "6px",
-    border: "1px solid #333",
-    cursor: "pointer",
-  };
-
-  const jobTitleStyle = {
-    fontSize: "16px",
-    fontWeight: "bold",
-    marginBottom: "4px",
-  };
-
-  const companyStyle = {
-    fontSize: "14px",
-    color: "#ccc",
-    marginBottom: "4px",
-  };
-
-  const dateStyle = {
-    fontSize: "12px",
-    color: "#888",
-  };
+  useEffect(() => {
+    const fetchAppliedJobs = async () => {
+      try {
+        const res = await axios.get(
+          `http://localhost:2000/user/getAppliedAllJobs/${id}`
+        );
+        setAppliedJobs(res.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchAppliedJobs();
+  }, [id]);
 
   return (
-    <div style={pageStyle}>
-      <div style={headerStyle}>📋 All Applied Jobs</div>
+    <div className="min-h-screen w-screen bg-black text-white p-6 font-sans">
+      <h1 className="text-2xl font-bold mb-6 border-b border-gray-600 pb-2">
+        📋 All Applied Jobs
+      </h1>
 
-      {appliedjobs.length > 0 ? (
-        appliedjobs.map((job, index) => (
-          <div key={index} style={jobCardStyle}>
-            <div style={jobTitleStyle}>{job.jobName}</div>
-            <div style={companyStyle}>{job.company}</div>
-            <div style={companyStyle}>{job.jobType}</div>
-            <div style={companyStyle}>{job.Skills.join(",")}</div>
-            <div style={companyStyle}>{job.Salary}</div>
-            <div style={companyStyle}>{job.Location}</div>
-            <div style={companyStyle}>{job.numberOfOpening}</div>
-            <div style={companyStyle}>{job.requirements}</div>
-
-            <div style={dateStyle}>Dead Line{job.deadline}</div>
-          </div>
-        ))
+      {appliedJobs.length > 0 ? (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {appliedJobs.map((job, index) => (
+            <div
+              key={index}
+              className="bg-gray-900 p-5 rounded-lg border border-gray-700 shadow-lg hover:shadow-xl hover:border-purple-500 transition-all duration-300"
+            >
+              <h2 className="text-lg font-bold mb-1">{job.jobName}</h2>
+              <p className="text-sm text-gray-400">{job.company}</p>
+              <p className="text-sm text-gray-400">{job.jobType}</p>
+              <p className="text-sm text-gray-400">
+                Skills: {job.Skills?.join(", ")}
+              </p>
+              <p className="text-sm text-gray-400">💰 {job.Salary}</p>
+              <p className="text-sm text-gray-400">📍 {job.Location}</p>
+              <p className="text-sm text-gray-400">
+                Openings: {job.numberOfOpening}
+              </p>
+              <p className="text-sm text-gray-400">
+                Requirements: {job.requirements}
+              </p>
+              <p className="text-xs text-gray-500 mt-2">
+                Deadline: {job.deadline}
+              </p>
+            </div>
+          ))}
+        </div>
       ) : (
-        <div>No jobs applied yet.</div>
+        <p className="text-gray-400">No jobs applied yet.</p>
       )}
     </div>
   );

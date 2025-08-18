@@ -11,7 +11,6 @@ const Applied = () => {
   const { id } = useParams();
 
   useEffect(() => {
-    // Replace with your actual API endpoint
     axios
       .get(`http://localhost:2000/company/companyAppliedJobs/${id}`, {
         headers: {
@@ -23,38 +22,51 @@ const Applied = () => {
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, []);
+  }, [id, Authentication]);
 
-  if (loading) return <p>Loading...</p>;
-  if (appliedUsers.length === 0) return <p>No job seekers have applied yet.</p>;
+  if (loading)
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <p className="text-lg font-medium text-gray-500 animate-pulse">
+          Loading applications...
+        </p>
+      </div>
+    );
+
+  if (appliedUsers.length === 0)
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <p className="text-lg font-medium text-gray-500">
+          No job seekers have applied yet.
+        </p>
+      </div>
+    );
 
   return (
-    <div
-      style={{
-        maxWidth: 700,
-        margin: "40px auto",
-        background: "#fff",
-        borderRadius: 16,
-        boxShadow: "0 2px 16px rgba(0,0,0,0.07)",
-        padding: 32,
-      }}
-    >
-      <h2 style={{ color: "#4f8cff", marginBottom: 20 }}>
+    <div className="max-w-4xl mx-auto mt-12 p-8 bg-white rounded-2xl shadow-lg">
+      <h2 className="text-2xl font-bold text-blue-600 mb-6 text-center">
         Job Seekers Who Applied
       </h2>
-      <ul>
+      <ul className="space-y-6">
         {appliedUsers.map((user) => (
           <li
             key={user._id}
-            style={{
-              marginBottom: 18,
-              padding: 10,
-              borderBottom: "1px solid #eee",
-            }}
+            className="p-6 rounded-xl shadow-md bg-gradient-to-r from-blue-50 to-indigo-50 hover:shadow-lg transition duration-300"
           >
-            <strong>{user.name}</strong> <br />
-            <span>Email: {user.email}</span> <br />
-            <span>Phone: {user.phone || "N/A"}</span>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="text-lg font-semibold text-gray-800">
+                  {user.name}
+                </h3>
+                <p className="text-gray-600">📧 {user.email}</p>
+                <p className="text-gray-600">📞 {user.phone || "N/A"}</p>
+              </div>
+              <div className="mt-4 sm:mt-0">
+                <button className="px-5 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition">
+                  View Profile
+                </button>
+              </div>
+            </div>
           </li>
         ))}
       </ul>

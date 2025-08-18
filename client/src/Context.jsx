@@ -9,7 +9,6 @@ const ContextProvider = ({ children }) => {
   const [userToken, setUserToken] = useState(localStorage.getItem("Usertoken"));
   const [company, setCompany] = useState({});
   const [allComp, setAllComp] = useState([]);
-  const [job, setJob] = useState({});
 
   const [user, setUser] = useState({});
   const Authentication = "Bearer" + token;
@@ -103,16 +102,7 @@ const ContextProvider = ({ children }) => {
     }
   };
 
-  const getJob = async () => {
-    try {
-      const res = await axios.get(`http://localhost:2000/job/getById/${id}`);
-      setJob(res.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  const applyJob = async () => {
+  const applyJob = async (id) => {
     try {
       const res = await axios.put(`http://localhost:2000/job/applyJob/${id}`, {
         userId: user._id,
@@ -126,7 +116,14 @@ const ContextProvider = ({ children }) => {
   }, [token]);
   return (
     <Context.Provider
-      value={{ Authentication, getCompToken, company, user, getUserToken }}
+      value={{
+        Authentication,
+        getCompToken,
+        company,
+        user,
+        getUserToken,
+        applyJob,
+      }}
     >
       {children}
     </Context.Provider>
