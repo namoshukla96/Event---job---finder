@@ -26,7 +26,7 @@ const UserNavbar = () => {
         <NavLink to="/your-jobs">Your Jobs</NavLink>
         <NavLink to="/allJobs">All Jobs</NavLink>
         <NavLink to={`/userApplied/${user?._id}`}>Applied Jobs</NavLink>
-        <NavLink to={`/userprofile/${user?._id}`}>Profile</NavLink>
+        <NavLink to={`/profile/${user?._id}`}>Profile</NavLink>
         <NavLink to="/logout">Logout</NavLink>
       </div>
     </motion.nav>

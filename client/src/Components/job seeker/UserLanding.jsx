@@ -1,21 +1,17 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import UserNavbar from "./UserNavbar";
+import { Context } from "../../Context";
 
 const UserLanding = () => {
   const navigate = useNavigate();
-
+  const { user } = useContext(Context);
+  useEffect(() => {
+    console.log("user", user);
+  }, []);
   // Example job data
-  const jobs = [
-    { title: "Frontend Developer", company: "TechCorp", location: "Remote" },
-    { title: "UI/UX Designer", company: "Designify", location: "New York" },
-    {
-      title: "Backend Engineer",
-      company: "CodeWorks",
-      location: "San Francisco",
-    },
-  ];
+  const jobs = [];
 
   return (
     <div className="relative w-screen min-h-screen bg-gradient-to-br from-blue-950 via-indigo-950 to-cyan-900 flex flex-col overflow-hidden">
@@ -44,7 +40,7 @@ const UserLanding = () => {
           transition={{ duration: 1 }}
           className="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight"
         >
-          Welcome Back, <span className="text-yellow-300">User!</span>
+          Welcome Back, <span className="text-yellow-300">{user.username}</span>
         </motion.h1>
 
         <motion.p
@@ -67,7 +63,7 @@ const UserLanding = () => {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => navigate("/find-jobs")}
+            onClick={() => navigate("/allJobs")}
             className="px-8 py-3 bg-gradient-to-r from-yellow-400 to-yellow-300 text-blue-900 font-bold rounded-full shadow-lg hover:shadow-2xl transition-all"
           >
             🔍 Find Jobs
@@ -75,7 +71,7 @@ const UserLanding = () => {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => navigate("/profile")}
+            onClick={() => navigate(`/profile/${user._id}`)}
             className="px-8 py-3 bg-white text-blue-700 font-bold rounded-full shadow-lg hover:shadow-2xl transition-all"
           >
             👤 View Profile

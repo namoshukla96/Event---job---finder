@@ -8,10 +8,16 @@ const userAuth = async (req,res,next) => {
         return res.status(400).json({msg:"token not found"})
     }
 
+
     const authToken  = token.replace("Bearer","").trim()
 
-    const decode = await jwt.decode(authToken,process.env.JWT_SIGNATURE)
+
+    const decode =   jwt.decode(authToken,process.env.JWT_SIGNATURE)
+  
+    
     const user = await User.findOne({email:decode.email})
+   
+    
     if (!user) {
         return res.status(400).json({msg:"invalid token user not found"})
     }

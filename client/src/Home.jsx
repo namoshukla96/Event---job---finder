@@ -1,12 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useContext } from "react";
 import { motion } from "framer-motion";
 import { FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import AboutUs from "./AboutUs";
+import { Context } from "./Context";
 
 export default function Home() {
+  const { user } = useContext(Context);
   return (
     <div className="min-h-screen w-screen bg-gradient-to-br from-[#0a1a2f] to-[#121c36] text-white px-6 py-16 flex flex-col items-center">
       <motion.div
@@ -46,12 +48,21 @@ export default function Home() {
           >
             🎯 Hire Talent
           </Link>
-          <Link
-            to="/userRegistration"
-            className="bg-transparent hover:bg-cyan-300/10 text-cyan-300 border border-cyan-300 font-semibold px-6 py-3 rounded-full transition duration-300 shadow-lg hover:scale-105"
-          >
-            💼 Find Work
-          </Link>
+          {user ? (
+            <Link
+              to="/userLanding"
+              className="bg-transparent hover:bg-cyan-300/10 text-cyan-300 border border-cyan-300 font-semibold px-6 py-3 rounded-full transition duration-300 shadow-lg hover:scale-105"
+            >
+              💼 Find Work
+            </Link>
+          ) : (
+            <Link
+              to="/userRegistration"
+              className="bg-transparent hover:bg-cyan-300/10 text-cyan-300 border border-cyan-300 font-semibold px-6 py-3 rounded-full transition duration-300 shadow-lg hover:scale-105"
+            >
+              💼 Find Work
+            </Link>
+          )}
         </motion.div>
 
         <motion.div

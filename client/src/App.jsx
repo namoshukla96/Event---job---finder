@@ -13,6 +13,8 @@ import CompanyLanding from "./Components/job giver/CompanyLanding";
 import YourJobs from "./Components/job giver/YourJobs";
 import AboutJob from "./Components/job seeker/AboutJob";
 import AllJobs from "./Components/job seeker/AllJobs";
+import UserProfile from "./Components/job seeker/userProfile";
+import CompanyProfile from "./Components/job giver/CompanyProfile";
 
 function App() {
   return (
@@ -23,10 +25,11 @@ function App() {
           {/* job giver   */}
           <Route path="/compRegistration" element={<CompanyRegistration />} />
           <Route path="/compLogin" element={<CompanyLogin />} />
-          <Route path="/createJob" element={<CreateJob />} />
+          <Route path="/createJob/:id" element={<CreateJob />} />
           <Route path="/applied/:id" element={<Applied />} />
           <Route path="/compLanding" element={<CompanyLanding />} />
-          <Route path="/yourJobs" element={<YourJobs />} />
+          <Route path="/yourJobs/:id" element={<YourJobs />} />
+          <Route path="/compProfile/:id" element={<CompanyProfile />} />
 
           {/* job Seeker */}
           <Route path="/userRegistration" element={<UserRegistration />} />
@@ -35,6 +38,8 @@ function App() {
           <Route path="/userApplied/:id" element={<UserApplied />} />
           <Route path="/aboutJob/:id" element={<AboutJob />} />
           <Route path="/allJobs" element={<AllJobs />} />
+          <Route path="/profile/:id" element={<UserProfile />} />
+          <Route path="/updateProfile/:id" element={<UserProfile />} />
         </Routes>
       </BrowserRouter>
     </div>

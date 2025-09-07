@@ -2,9 +2,11 @@ import React, { useContext, useState } from "react";
 import axios from "axios";
 import { Context } from "../../Context";
 import { FaBuilding } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 const CompanyRegistration = () => {
   const { getCompToken } = useContext(Context);
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     companyName: "",
     email: "",
@@ -27,6 +29,7 @@ const CompanyRegistration = () => {
         form
       );
       setMessage(res.data.company);
+      navigate("/compLogin");
       getCompToken(res.data.token);
     } catch (err) {
       setMessage(err.response?.data?.company || "Registration failed");

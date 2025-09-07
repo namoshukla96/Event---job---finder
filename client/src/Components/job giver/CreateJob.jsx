@@ -8,10 +8,10 @@ const CreateJob = () => {
   const [form, setForm] = useState({
     jobName: "",
     jobType: "",
-    skills: "",
+    Skills: [],
     description: "",
-    salary: "",
-    location: "",
+    Salary: "",
+    Location: "",
     deadline: "",
     numberOfOpenings: "",
     requirements: "",
@@ -28,7 +28,7 @@ const CreateJob = () => {
     try {
       const payload = {
         ...form,
-        skills: form.skills.split(",").map((s) => s.trim()),
+        skills: form.Skills.split(",").map((s) => s.trim()),
       };
       const res = await axios.post(
         `http://localhost:2000/job/createJob/${id}`,
@@ -40,6 +40,7 @@ const CreateJob = () => {
         }
       );
       setMessage(res.data.message || "Job created successfully ✅");
+      navigate("/compLanding");
     } catch (err) {
       setMessage(err.response?.data?.message || "Job creation failed ❌");
     }
@@ -98,8 +99,8 @@ const CreateJob = () => {
           </label>
           <input
             type="text"
-            name="location"
-            value={form.location}
+            name="Location"
+            value={form.Location}
             onChange={handleChange}
             placeholder="e.g. Delhi, India"
             className="w-full px-4 py-3 rounded-xl bg-white/10 text-white placeholder-gray-400 border border-white/20 focus:outline-none focus:ring-2 focus:ring-violet-500"
@@ -114,8 +115,8 @@ const CreateJob = () => {
           </label>
           <input
             type="number"
-            name="salary"
-            value={form.salary}
+            name="Salary"
+            value={form.Salary}
             onChange={handleChange}
             placeholder="e.g. 5000"
             className="w-full px-4 py-3 rounded-xl bg-white/10 text-white placeholder-gray-400 border border-white/20 focus:outline-none focus:ring-2 focus:ring-violet-500"
@@ -162,8 +163,8 @@ const CreateJob = () => {
           </label>
           <input
             type="text"
-            name="skills"
-            value={form.skills}
+            name="Skills"
+            value={form.Skills}
             onChange={handleChange}
             placeholder="e.g. Decoration, Management"
             className="w-full px-4 py-3 rounded-xl bg-white/10 text-white placeholder-gray-400 border border-white/20 focus:outline-none focus:ring-2 focus:ring-violet-500"

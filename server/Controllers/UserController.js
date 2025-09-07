@@ -5,11 +5,15 @@ const Registration = async (req,res) => {
     try {
         const {username,email,password,phone,skills,about} = req.body
         const {avatar,pdf} = req.files
+        console.log("Req.files:", req.files);
         if(!avatar||!pdf){
          return res.status(400).json({msg:"Avatar or Pdf not found"})
         }
-const avatarUrl = await uploadCloundinary(avatar[0].path,"avatars")
-const pdfUrl = await uploadCloundinary(pdf[0].path,"pdf")
+const avatarUrl = await uploadCloundinary(avatar[0], "avatar", "image");
+const pdfUrl = await uploadCloundinary(pdf[0], "pdf", "raw");
+console.log("Avatar URL:", avatarUrl);
+console.log("PDF URL:", pdfUrl);
+
         const user = await User.findOne({email})
         if(user){
           return  res.status(400).json({msg:"user already exists"})

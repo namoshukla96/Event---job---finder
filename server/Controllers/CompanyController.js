@@ -37,19 +37,19 @@ const Login = async (req,res) => {
     }
 }
 
-const getCompById = async (req,res) => {
-    try {
-        const {id}= req.params
-        const exists= await Company.findById(id)
-        if (!exists) {
-            return res.status(400).json({msg:"company  is not found"})
+    const getCompById = async (req,res) => {
+        try {
+            const {id}= req.params
+            const exists= await Company.findById(id).populate("jobs")
+            if (!exists) {
+                return res.status(400).json({msg:"company  is not found"})
+            }
+            return res.status(200).json({exists,msg:"Company found successfully"})
+        } catch (error) {
+            console.log(error);
+            
         }
-        return res.status(200).json({exists,msg:"Company found successfully"})
-    } catch (error) {
-        console.log(error);
-        
     }
-}
 
 const getCompBYQuery = async (req,res) => {
     try {

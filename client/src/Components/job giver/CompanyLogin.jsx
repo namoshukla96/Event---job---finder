@@ -20,6 +20,7 @@ const CompanyLogin = () => {
       const res = await axios.post(`http://localhost:2000/company/Login`, form);
       setMessage(res.data.exists);
       getCompToken(res.data.token);
+      navigate("/compLanding/:id");
     } catch (err) {
       setMessage(err.response?.data?.exists || "Login failed");
     }

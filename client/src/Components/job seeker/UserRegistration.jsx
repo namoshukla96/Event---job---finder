@@ -13,7 +13,7 @@ const UserRegistration = () => {
     about: "",
     pdf: null,
     avatar: null,
-    skills: "",
+    skills: [],
     preview: null,
   });
 
@@ -127,7 +127,7 @@ const UserRegistration = () => {
           {
             label: "Phone",
             name: "phone",
-            type: "text",
+            type: "number",
             placeholder: "+123 456 7890",
           },
         ].map((field) => (

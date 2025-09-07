@@ -24,7 +24,7 @@ const userSchema = mongoose.Schema(
             type:Number,
             required:true
         },
-        Avatar:{
+        avatar:{
            url:{type:String,},
            public_id:{type:String,}
         },

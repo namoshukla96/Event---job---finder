@@ -1,6 +1,7 @@
 import axios from "axios";
 
 import { useContext, createContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export const Context = createContext();
 
@@ -9,10 +10,11 @@ const ContextProvider = ({ children }) => {
   const [userToken, setUserToken] = useState(localStorage.getItem("Usertoken"));
   const [company, setCompany] = useState({});
   const [allComp, setAllComp] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const [user, setUser] = useState({});
-  const Authentication = "Bearer" + token;
-  const UserAuthentication = "Bearer" + userToken;
+  const Authentication = token;
+  const UserAuthentication = userToken;
 
   const getCompToken = async (token) => {
     try {
@@ -63,6 +65,7 @@ const ContextProvider = ({ children }) => {
       setAllComp(res.data);
     } catch (error) {}
   };
+
   const userdata = async () => {
     try {
       const res = await axios.get(
@@ -70,7 +73,10 @@ const ContextProvider = ({ children }) => {
 
         { headers: { Authorization: UserAuthentication } }
       );
-    } catch (error) {}
+      setUser(res.data);
+    } catch (error) {
+      console.log(error);
+    }
   };
   const acceptUser = async () => {
     const res = await axios.put(
@@ -113,14 +119,19 @@ const ContextProvider = ({ children }) => {
   };
   useEffect(() => {
     getComapny();
-  }, [token]);
+    userdata();
+  }, []);
+
   return (
     <Context.Provider
       value={{
         Authentication,
         getCompToken,
+
+        getComapny,
         company,
         user,
+
         getUserToken,
         applyJob,
       }}
