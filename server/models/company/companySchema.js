@@ -34,11 +34,11 @@ const companySchema = new mongoose.Schema({
     }],
     accept:[{
         type:mongoose.Schema.Types.ObjectId,
-        ref:"Job"
+        ref:"User"
     }],
     reject:[{
         type:mongoose.Schema.Types.ObjectId,
-        ref:"Job"
+        ref:"User"
     }]
 
    

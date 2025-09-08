@@ -81,24 +81,7 @@ const ContextProvider = ({ children }) => {
       console.log(error);
     }
   };
-  const acceptUser = async () => {
-    const res = await axios.put(
-      `http://localhost:2000/company/acceptUser/${id}`,
-      { userId: user._id },
-      {
-        headers: { Authorization: Authentication },
-      }
-    );
-  };
-  const rejectUser = async () => {
-    const res = await axios.put(
-      `http://localhost:2000/company/rejectUser/${id}`,
-      { userId: user._id },
-      {
-        headers: { Authorization: Authentication },
-      }
-    );
-  };
+
   const delJob = async () => {
     try {
       const res = await axios.delete(`http://localhost:2000/job/delJob/${id}`, {

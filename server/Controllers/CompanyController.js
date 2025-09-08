@@ -1,5 +1,6 @@
 const Company = require("../models/company/companySchema");
 const sendEmail = require("../uitils/sendEmail");
+const User = require("../models/user/userSchema")
 
 const Registration = async (req,res) => {
     try {
@@ -37,7 +38,7 @@ const Login = async (req,res) => {
     }
 }
 
-    const getCompById = async (req,res) => {
+const getCompById = async (req,res) => {
         try {
             const {id}= req.params
             const exists= await Company.findById(id).populate("jobs")
@@ -184,6 +185,7 @@ const rejectUser = async (req,res) => {
         }   
          comp.accept =  comp.accept.filter((user)=>user._id.toString()!==userId)
          comp.reject.push(userId)
+
          await comp.save()
     
         return res.status(200).json({comp,msg:"company rejected to the user"})   

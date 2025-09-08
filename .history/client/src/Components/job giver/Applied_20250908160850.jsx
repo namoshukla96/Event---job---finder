@@ -1,0 +1,165 @@
+import React, { useContext, useEffect, useState } from "react";
+import axios from "axios";
+import { Context } from "../../Context";
+import { useParams } from "react-router-dom";
+
+const Applied = () => {
+  const { Authentication } = useContext(Context);
+
+  const [appliedUsers, setAppliedUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { id } = useParams();
+
+  useEffect(() => {
+    axios
+      .get(`http://localhost:2000/company/companyAppliedJobs/${id}`, {
+        headers: {
+          Authorization: Authentication,
+        },
+      })
+      .then((res) => {
+        setAppliedUsers(res.data.jobs[0]?.applied || []);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, [id, Authentication]);
+
+  if (loading)
+    return (
+      <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-lg font-medium text-blue-200">
+            Loading applications...
+          </p>
+        </div>
+      </div>
+    );
+
+  if (appliedUsers.length === 0)
+    return (
+      <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
+        <div className="text-center p-8 bg-blue-900/30 backdrop-blur-sm rounded-2xl border border-blue-700/50 shadow-2xl">
+          <div className="w-24 h-24 mx-auto mb-6 flex items-center justify-center rounded-full bg-blue-800/20">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-12 w-12 text-blue-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+          </div>
+          <h3 className="text-2xl font-bold text-white mb-2">
+            No Applications Yet
+          </h3>
+          <p className="text-blue-200">
+            No job seekers have applied to this position yet.
+          </p>
+        </div>
+      </div>
+    );
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-white mb-4">
+            Job Applications
+          </h2>
+          <p className="text-blue-200 text-lg">
+            {appliedUsers.length} candidate
+            {appliedUsers.length !== 1 ? "s have" : " has"} applied for this
+            position
+          </p>
+        </div>
+
+        <ul className="space-y-6">
+          {appliedUsers.map((user, index) => (
+            <li
+              key={user._id}
+              className="p-6 rounded-2xl bg-gradient-to-r from-blue-900/60 to-indigo-900/60 backdrop-blur-sm border border-blue-700/30 shadow-2xl transition-all duration-300 hover:scale-[1.02]"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div className="flex-1 mb-4 md:mb-0">
+                  <div className="flex items-start">
+                    <div className="flex-shrink-0 mr-4">
+                      <div className="w-12 h-12 rounded-full bg-blue-700 flex items-center justify-center text-white font-bold text-lg">
+                        {user.username
+                          ? user.username.charAt(0).toUpperCase()
+                          : "U"}
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold text-white">
+                        {user.username}
+                      </h3>
+                      <div className="flex flex-wrap mt-2">
+                        <p className="text-blue-200 flex items-center mr-4 mb-2">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-5 w-5 mr-1 text-blue-400"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                          >
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                          </svg>
+                          {user.email}
+                        </p>
+                        {user.phone && (
+                          <p className="text-blue-200 flex items-center mr-4 mb-2">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              className="h-5 w-5 mr-1 text-blue-400"
+                              viewBox="0 0 20 20"
+                              fill="currentColor"
+                            >
+                              <path
+                                fillRule="evenodd"
+                                d="M7 2a2 2 0 00-2 2v12a2 2 0 002 2h6a2 2 0 002-2V4a2 2 0 00-2-2H7zm3 14a1 1 0 100-2 1 1 0 000 2z"
+                                clipRule="evenodd"
+                              />
+                            </svg>
+                            {user.phone}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex space-x-3">
+                  <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-500 transition-colors duration-300 flex items-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-5 w-5 mr-1"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    Profile
+                  </button>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
+export default Applied;
