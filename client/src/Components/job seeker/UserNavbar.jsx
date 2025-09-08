@@ -23,7 +23,6 @@ const UserNavbar = () => {
 
       {/* Links */}
       <div className="flex space-x-6 text-white">
-        <NavLink to="/your-jobs">Your Jobs</NavLink>
         <NavLink to="/allJobs">All Jobs</NavLink>
         <NavLink to={`/userApplied/${user?._id}`}>Applied Jobs</NavLink>
         <NavLink to={`/profile/${user?._id}`}>Profile</NavLink>

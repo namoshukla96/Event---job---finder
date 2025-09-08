@@ -1,5 +1,7 @@
 const uploadCloundinary = require("../feature")
 const User = require("../models/user/userSchema");
+const Job = require("../models/jobSchema");
+const { populate } = require("../models/company/companySchema");
 
 const Registration = async (req,res) => {
     try {
@@ -118,6 +120,7 @@ const applyJob = async (req,res) => {
         const {id} = req.params
         const{userId}= req.body
        const user = await User.findById(userId)
+        const job = await Job.findById(id)
        if (!user) {
         return res.status(400).json({msg:" user not found"})
        }
@@ -126,31 +129,69 @@ const applyJob = async (req,res) => {
       }
   
       // Prevent duplicate applications
-      if (user.appliedJobs.includes(id)) {
+      if (user.appliedJobs.includes(id)|| job.applied.includes(userId)) {
         return res.status(400).json({ msg: "You have already applied for this job" });
       }
+      
+     if(!job){
+        return res.status(400).json({msg:"job not found"})
+     }
+   
+    job.applied.push(userId)
+   
+        
        user.appliedJobs.push(id)
        await user.save()
-       return res.status(200).json({user,msg:" successfully applied for the job"})
+        await job.save()
+       return res.status(200).json({user, job,msg:" successfully applied for the job"})
     } catch (error) {
         console.log(error);
         
     }
 }
 
-const getAplliedAllJobs = async (req,res) => {
-    const {id} = req.params
-    const jobs = await User.findById(id).populate("appliedJobs")
-    return res.status(200).json(jobs)
-}
+const getAplliedAllJobs = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    // Get user and populate appliedJobs with company details
+    const user = await User.findById(id).populate({
+      path: "appliedJobs",
+
+      populate: {
+        
+        path: "company", // populate the company inside each job
+       
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    return res.status(200).json({
+      appliedJobs: user.appliedJobs,
+    });
+  } catch (error) {
+    console.error("Error fetching applied jobs:", error);
+    return res.status(500).json({ message: "Server error", error });
+  }
+};
+
 const DelApplied = async (req,res) => {
     try {
         const {id} = req.params
         const {jobId} = req.body
         const user = await User.findById(id)
+        const job = await Job.findById(jobId)
+         if (!user || !job) {
+      return res.status(404).json({ msg: "User or Job not found" });
+    }
+        job.applied = job.applied.filter((user)=>user.toString()!==id)
         user.appliedJobs= user.appliedJobs.filter((job)=>job.toString()!==jobId)
         await user.save()
-        return res.status(200).json({ user, msg: "Job removed from applied list" })
+        await job.save()
+        return res.status(200).json({job, user, msg: "Job removed from applied list" })
     } catch (error) {
         console.log(error);
         

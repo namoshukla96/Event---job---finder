@@ -1,21 +1,22 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import { Briefcase, MapPin, Calendar, DollarSign, Users } from "lucide-react";
+import { Context } from "../../Context";
 
 export default function AllJobs() {
-  const [alljobs, setAllJobs] = useState([]);
+  const { alljobs } = useContext(Context);
   const [search, setSearch] = useState("");
 
-  const getAllJobs = async () => {
-    try {
-      const res = await axios.get(`http://localhost:2000/job/AllJobs`);
-      setAllJobs(res.data.job);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  // const getAllJobs = async () => {
+  //   try {
+  //     const res = await axios.get(`http://localhost:2000/job/AllJobs`);
+  //     setAllJobs(res.data.job);
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   const filteredJob = alljobs.filter((job) => {
     const term = search.toLowerCase();
@@ -26,10 +27,6 @@ export default function AllJobs() {
       job?.Skills.some((skill) => skill.toLowerCase().includes(term))
     );
   });
-
-  useEffect(() => {
-    getAllJobs();
-  }, []);
 
   return (
     <div className="max-w-6xl mx-auto mt-12 px-4">

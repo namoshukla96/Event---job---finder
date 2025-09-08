@@ -20,7 +20,7 @@ const CompAuth = async (req,res,next) => {
     if (!company) {
         return res.status(400).json({msg:"invalid token company not found"})
     }
-     console.log(company.email);
+     
 
     req.company = company
     req.id = company._id

@@ -20,16 +20,7 @@ const applyJob = async (req,res) => {
         const {id} = req.params
         const {userId}= req.body
      
-     const job = await Job.findById(id)
-     if(!job){
-        return res.status(400).json({msg:"job not found"})
-     }
-     if(job.applied.includes(userId)){
-        return res.status(400).json({msg:"already applied for the job"})
-     }
-    job.applied.push(userId)
-    await job.save()
-        return res.status(200).json({job,msg:"job applied successfully"})        
+           
     } catch (error) {
        console.log(error);        
     }

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import UserNavbar from "./UserNavbar";
@@ -6,12 +6,7 @@ import { Context } from "../../Context";
 
 const UserLanding = () => {
   const navigate = useNavigate();
-  const { user } = useContext(Context);
-  useEffect(() => {
-    console.log("user", user);
-  }, []);
-  // Example job data
-  const jobs = [];
+  const { user, alljobs, applyJob, apply } = useContext(Context);
 
   return (
     <div className="relative w-screen min-h-screen bg-gradient-to-br from-blue-950 via-indigo-950 to-cyan-900 flex flex-col overflow-hidden">
@@ -90,7 +85,7 @@ const UserLanding = () => {
           ✨ Latest Jobs for You
         </h2>
         <div className="grid gap-6 md:grid-cols-3">
-          {jobs.map((job, index) => (
+          {alljobs.map((job, index) => (
             <motion.div
               key={index}
               whileHover={{ scale: 1.05, y: -5 }}
@@ -98,17 +93,19 @@ const UserLanding = () => {
               className="p-5 bg-white/70 backdrop-blur-md rounded-xl shadow-lg hover:shadow-2xl transition border border-white/40"
             >
               <h3 className="text-lg font-semibold text-blue-900">
-                {job.title}
+                {job?.jobName}
               </h3>
-              <p className="text-sm text-gray-700">{job.company}</p>
+              <p className="text-sm text-gray-700">
+                {job.company?.companyName}
+              </p>
               <p className="text-sm text-gray-500">{job.location}</p>
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => navigate(`/job/${index}`)}
+                onClick={() => applyJob(job._id)}
                 className="mt-4 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg shadow hover:bg-blue-700 transition"
               >
-                Apply Now
+                {apply ? "Apply Now" : "Applied "}
               </motion.button>
             </motion.div>
           ))}

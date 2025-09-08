@@ -18,8 +18,8 @@ router.route("/updateProfile/:id").put(userAuth,upload.fields([
   { name: 'pdf', maxCount: 1 }
 ]),controllers.updateProfile)
 router.route("/getUserBySkillAndName").get(controllers.getUserBySkillAndName)
-router.route("/applyJob/:id").post(userAuth,controllers.applyJob)
+router.route("/applyJob/:id").put(userAuth,controllers.applyJob)
 router.route("/getAplliedAllJobs/:id").get(userAuth,controllers.getAplliedAllJobs)
-router.route("/DelApplied/:id").delete(userAuth,controllers.DelApplied)
+router.route("/DelApplied/:id").put(userAuth,controllers.DelApplied)
 
 module.exports = router

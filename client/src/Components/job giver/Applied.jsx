@@ -18,7 +18,9 @@ const Applied = () => {
         },
       })
       .then((res) => {
-        setAppliedUsers(res.data.jobs.applied || []);
+        setAppliedUsers(res.data.jobs[0]?.applied || []);
+        console.log(res.data.jobs[0]?.applied);
+
         setLoading(false);
       })
       .catch(() => setLoading(false));
@@ -33,7 +35,7 @@ const Applied = () => {
       </div>
     );
 
-  if (appliedUsers.length === 0)
+  if (appliedUsers.length == 0)
     return (
       <div className="flex justify-center items-center h-screen">
         <p className="text-lg font-medium text-gray-500">
@@ -56,7 +58,7 @@ const Applied = () => {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="text-lg font-semibold text-gray-800">
-                  {user.name}
+                  {user.username}
                 </h3>
                 <p className="text-gray-600">📧 {user.email}</p>
                 <p className="text-gray-600">📞 {user.phone || "N/A"}</p>
