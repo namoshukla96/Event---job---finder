@@ -171,6 +171,21 @@ const CreateJob = () => {
           />
         </div>
 
+        {/* Deadline */}
+        <div>
+          <label className="block mb-1 text-sm font-medium text-gray-300">
+            Application Deadline
+          </label>
+          <input
+            type="date"
+            name="deadline"
+            value={form.deadline}
+            onChange={handleChange}
+            className="w-full px-4 py-3 rounded-xl bg-white/10 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            required
+          />
+        </div>
+
         {/* Submit */}
         <button
           type="submit"

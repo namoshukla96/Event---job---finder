@@ -3,7 +3,7 @@ import CompanyRegistration from "./Components/job giver/CompanyRegistration";
 import CompanyLogin from "./Components/job giver/CompanyLogin";
 import CreateJob from "./Components/job giver/CreateJob";
 import UserRegistration from "./Components/job seeker/UserRegistration";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Link } from "react-router-dom";
 import UserLogin from "./Components/job seeker/UserLogin";
 import UserLanding from "./Components/job seeker/UserLanding";
 import UserApplied from "./Components/job seeker/UserApplied";
@@ -15,7 +15,10 @@ import AboutJob from "./Components/job seeker/AboutJob";
 import AllJobs from "./Components/job seeker/AllJobs";
 import UserProfile from "./Components/job seeker/userProfile";
 import CompanyProfile from "./Components/job giver/CompanyProfile";
-
+import UpdateJob from "./Components/job giver/UpdateJob";
+import UpdateCompanyProfile from "./Components/job giver/UpdateCompanyProfile";
+import { SiChatbot } from "react-icons/si";
+import ChatBox from "./Components/Chat/ChatBox";
 function App() {
   return (
     <div>
@@ -30,6 +33,8 @@ function App() {
           <Route path="/compLanding" element={<CompanyLanding />} />
           <Route path="/yourJobs/:id" element={<YourJobs />} />
           <Route path="/compProfile/:id" element={<CompanyProfile />} />
+          <Route path="/updateJob/:id" element={<UpdateJob />} />
+          <Route path="/updateProfile/:id" element={<UpdateCompanyProfile />} />
 
           {/* job Seeker */}
           <Route path="/userRegistration" element={<UserRegistration />} />
@@ -40,7 +45,15 @@ function App() {
           <Route path="/allJobs" element={<AllJobs />} />
           <Route path="/profile/:id" element={<UserProfile />} />
           <Route path="/updateProfile/:id" element={<UserProfile />} />
+
+          {/* Converstation */}
+          <Route path="/chat" element={<ChatBox />} />
+          {/* <Route /> */}
         </Routes>
+        <Link to={"/chat"}>
+          {" "}
+          <SiChatbot className="fixed z-[10000] bottom-[4vh] text-[5vh] right-[5vw]" />
+        </Link>
       </BrowserRouter>
     </div>
   );

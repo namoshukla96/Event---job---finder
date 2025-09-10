@@ -1,6 +1,8 @@
 import React, { useContext, useState, useEffect } from "react";
 import { Context } from "../../Context";
 import { motion } from "framer-motion";
+import { FaEdit } from "react-icons/fa";
+import { useParams, Link, useNavigate } from "react-router-dom";
 
 const CompanyProfile = () => {
   const { company } = useContext(Context);
@@ -50,6 +52,11 @@ const CompanyProfile = () => {
         </motion.h2>
 
         <div className="space-y-4">
+          <Link to={`/updateProfile/${company._id}`}>
+            <span>
+              <FaEdit />
+            </span>
+          </Link>
           <p>
             <strong className="text-blue-300">Name:</strong>{" "}
             {company.companyName}

@@ -1,8 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
 import axios from "axios";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { Context } from "../../Context";
 import { motion } from "framer-motion";
+import { FaEdit } from "react-icons/fa";
 
 const YourJobs = () => {
   const [loading, setLoading] = useState(true);
@@ -10,6 +11,7 @@ const YourJobs = () => {
   const { id } = useParams();
   const { Authentication } = useContext(Context);
   const [jobs, setJobs] = useState([]);
+  const navigate = useNavigate();
   const getCompAllJobs = async () => {
     try {
       const res = await axios.get(
@@ -171,9 +173,15 @@ const YourJobs = () => {
                 <h3 className="text-xl font-semibold text-white">
                   {job.jobName}
                 </h3>
+
                 <span className="px-3 py-1 bg-cyan-900 bg-opacity-40 text-cyan-300 text-xs rounded-full font-medium">
                   {job.jobType}
                 </span>
+                <Link to={`/updateJob/${job._id}`}>
+                  <span>
+                    <FaEdit />
+                  </span>
+                </Link>
               </div>
 
               <div className="space-y-3 text-sm text-blue-200 mb-6">
