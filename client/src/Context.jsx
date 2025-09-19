@@ -2,6 +2,7 @@ import axios from "axios";
 
 import { useContext, createContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { io } from "socket.io-client";
 
 export const Context = createContext();
 
@@ -12,10 +13,45 @@ const ContextProvider = ({ children }) => {
   const [allComp, setAllComp] = useState([]);
   const [apply, setApply] = useState(true);
   const [alljobs, setAllJobs] = useState([]);
-
   const [loading, setLoading] = useState(true);
-
   const [user, setUser] = useState({});
+  const [socket, setSocket] = useState(null);
+  const [message, setMessage] = useState([]);
+
+  const authToken = token || userToken;
+  const userId = user?._id;
+  useEffect(() => {
+    if (!user._id) return;
+
+    const newSocket = io("http://localhost:2000", {
+      auth: { authToken, userId },
+    });
+
+    setSocket(newSocket);
+
+    newSocket.on("connect", () =>
+      console.log("socket connected", newSocket.id)
+    );
+    newSocket.on("receiveMessage", (msg) => {
+      console.log("receiveMessage (from server):", msg);
+      // update messages state / UI here
+    });
+    newSocket.on("messageSentAck", (ack) => {
+      console.log("message sent ack:", ack);
+    });
+    newSocket.on("sendError", (err) => {
+      console.error("sendError from server:", err);
+    });
+    newSocket.on("connect_error", (err) => {
+      console.error("connect_error", err);
+    });
+
+    return () => {
+      newSocket.disconnect();
+      setSocket(null);
+    };
+  }, [user._id]);
+
   const Authentication = token;
   const UserAuthentication = userToken;
 
@@ -136,6 +172,9 @@ const ContextProvider = ({ children }) => {
         getAllJobs,
         apply,
         getUserToken,
+        socket,
+        message,
+        setMessage,
         UserAuthentication,
         applyJob,
       }}

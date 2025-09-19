@@ -1,0 +1,112 @@
+import React, { useState } from "react";
+import { CgAttachment } from "react-icons/cg";
+import { IoSend } from "react-icons/io5";
+import { MdClose } from "react-icons/md";
+
+function ChatBox() {
+  const [form, setForm] = useState({ text: "", file: null, preview: "" });
+
+  const [chats, setChats] = useState([]);
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setForm({
+        ...form,
+        file,
+        preview: file.type.startsWith("image")
+          ? URL.createObjectURL(file)
+          : file.name,
+      });
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setChats([
+      ...chats,
+      { text: form.text, file: form.file, preview: form.preview },
+    ]);
+
+    // Reset
+    setForm({ text: "", file: null, preview: "" });
+  };
+
+  return (
+    <div className="w-full flex flex-col items-center justify-center p-4 bg-gray-100 space-y-3">
+      <div className="w-full h-[70vh] bg-blue-950">
+        {chats.map((chat, index) => (
+          <div key={index}>
+            {chat.text && (
+              <p className="py-2 px-3 my-3 ml-3 rounded-md max-w-sm size-fit bg-pink-300 ">
+                {chat.text}
+              </p>
+            )}{" "}
+            <img src={chat.preview} className="max-w-[8vw] " />
+          </div>
+        ))}
+      </div>
+
+      {/* File Preview */}
+      {form.preview && (
+        <div className="flex items-center space-x-3 bg-white shadow rounded-lg p-2 w-full max-w-md relative">
+          {form.file?.type?.startsWith("image") ? (
+            <img
+              src={form.preview}
+              alt="preview"
+              className="w-16 h-16 object-cover rounded-md"
+            />
+          ) : (
+            <p className="text-sm text-gray-700">{form.preview}</p>
+          )}
+          <button
+            type="button"
+            onClick={() => setForm({ ...form, file: null, preview: "" })}
+            className="absolute top-1 right-1 text-gray-500 hover:text-red-500"
+          >
+            <MdClose size={20} />
+          </button>
+        </div>
+      )}
+
+      {/* Chat Input */}
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center w-full max-w-2xl bg-white rounded-full shadow-md px-4 py-2 space-x-3"
+      >
+        {/* Attachment */}
+        <label
+          htmlFor="file"
+          className="cursor-pointer text-gray-500 hover:text-purple-600 transition"
+        >
+          <CgAttachment size={22} />
+        </label>
+        <input
+          id="file"
+          type="file"
+          className="hidden"
+          onChange={handleFileChange}
+        />
+
+        {/* Text input */}
+        <input
+          type="text"
+          placeholder="Type your message..."
+          value={form.text}
+          onChange={(e) => setForm({ ...form, text: e.target.value })}
+          className="flex-grow outline-none px-2 text-gray-700 bg-transparent"
+        />
+
+        {/* Send button */}
+        <button
+          type="submit"
+          className="bg-purple-500 text-white p-2 rounded-full hover:bg-purple-600 transition"
+        >
+          <IoSend size={20} />
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default ChatBox;

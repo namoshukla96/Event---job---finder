@@ -1,0 +1,101 @@
+import React, { useState } from "react";
+
+function ChatBox() {
+  const [chats, setChats] = useState([]);
+  const [form, setForm] = useState({ text: "", file: null, preview: "" });
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setForm({
+        ...form,
+        file,
+        preview: URL.createObjectURL(file), // ✅ blob url
+      });
+    }
+  };
+
+  const handleSend = () => {
+    if (!form.text && !form.file) return;
+    setChats([
+      ...chats,
+      { text: form.text, file: form.file, preview: form.preview },
+    ]);
+    setForm({ text: "", file: null, preview: "" });
+  };
+
+  return (
+    <div className="p-4">
+      <div className="w-full h-[70vh] bg-blue-950 overflow-y-auto p-2 rounded">
+        {chats.map((chat, index) => (
+          <div key={index} className="mb-3">
+            {/* Text Message */}
+            {chat.text && (
+              <p className="py-2 px-3 rounded-md max-w-sm bg-pink-300">
+                {chat.text}
+              </p>
+            )}
+
+            {/* File Message */}
+            {chat.preview && (
+              <div className="flex items-center space-x-3 bg-white shadow rounded-lg p-2 max-w-md">
+                {chat.file?.type?.startsWith("image") ? (
+                  <img
+                    src={chat.preview}
+                    alt="uploaded"
+                    className="w-32 h-32 object-cover rounded-md"
+                  />
+                ) : (
+                  <div className="flex items-center justify-between w-full">
+                    {/* File icon + Name */}
+                    <div className="flex items-center space-x-2">
+                      <span className="bg-gray-400 text-white px-2 py-1 rounded">
+                        📄
+                      </span>
+                      <a
+                        href={chat.preview} // ✅ blob url used here
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-blue-600 font-medium truncate hover:underline max-w-[120px]"
+                      >
+                        {chat.file?.name}
+                      </a>
+                    </div>
+                    {/* Download */}
+                    <a
+                      href={chat.preview}
+                      download={chat.file?.name}
+                      className="text-gray-600 hover:text-blue-700 text-lg"
+                    >
+                      ⬇️
+                    </a>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Input */}
+      <div className="flex items-center space-x-2 mt-3">
+        <input
+          type="text"
+          value={form.text}
+          onChange={(e) => setForm({ ...form, text: e.target.value })}
+          placeholder="Type a message"
+          className="border rounded px-2 py-1 w-full"
+        />
+        <input type="file" onChange={handleFileChange} />
+        <button
+          onClick={handleSend}
+          className="bg-green-600 text-white px-3 py-1 rounded"
+        >
+          Send
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default ChatBox;

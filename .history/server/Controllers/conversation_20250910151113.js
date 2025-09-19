@@ -1,0 +1,38 @@
+const uploadCloundinary = require("../feature");
+const Convo = require("../models/ConvoSchema")
+
+const convoo = async (req,res) => {
+    try {
+        const {receiver, sender, text} = req.body
+        const file = req.file
+if(!receiver||!sender||text.trim().length===0){
+     return res.status(400).json({msg:"invalid credentials"})
+}
+
+if(file){
+const attachments = await uploadCloundinary(file,"file","raw")
+}
+        
+        const converstation = await Convo.create({receiver,sender,chat:text,attachments})
+        return res.status(200).json({converstation,msg:"chat saved successfully"})
+    
+    } catch (error) {
+        console.log(error); 
+        
+    }
+}
+
+
+const getChats = async (req,res) => {
+    try {
+       const {id}= req.params 
+       const converstation = await Convo.findById(id)
+
+    } catch (error) {
+        console.log();
+        
+    }
+}
+
+
+module.exports={convoo  }

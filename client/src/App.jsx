@@ -35,25 +35,22 @@ function App() {
           <Route path="/compProfile/:id" element={<CompanyProfile />} />
           <Route path="/updateJob/:id" element={<UpdateJob />} />
           <Route path="/updateProfile/:id" element={<UpdateCompanyProfile />} />
-
           {/* job Seeker */}
           <Route path="/userRegistration" element={<UserRegistration />} />
           <Route path="/userLogin" element={<UserLogin />} />
           <Route path="/userLanding" element={<UserLanding />} />
           <Route path="/userApplied/:id" element={<UserApplied />} />
-          <Route path="/aboutJob/:id" element={<AboutJob />} />
+          <Route path="/aboutJob/:id" element={<AboutJob />} /> v
           <Route path="/allJobs" element={<AllJobs />} />
           <Route path="/profile/:id" element={<UserProfile />} />
           <Route path="/updateProfile/:id" element={<UserProfile />} />
-
           {/* Converstation */}
-          <Route path="/chat" element={<ChatBox />} />
+          <Route path="/chat/:id" element={<ChatBox />} />
           {/* <Route /> */}
         </Routes>
-        <Link to={"/chat"}>
-          {" "}
+        {/* <Link to={"/chat"}>
           <SiChatbot className="fixed z-[10000] bottom-[4vh] text-[5vh] right-[5vw]" />
-        </Link>
+        </Link> */}
       </BrowserRouter>
     </div>
   );

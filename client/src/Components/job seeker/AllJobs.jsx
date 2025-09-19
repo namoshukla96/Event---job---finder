@@ -4,19 +4,24 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import { Briefcase, MapPin, Calendar, DollarSign, Users } from "lucide-react";
 import { Context } from "../../Context";
+import { RiChatVoiceAiFill } from "react-icons/ri";
 
 export default function AllJobs() {
-  const { alljobs } = useContext(Context);
+  const { alljobs, user, UserAuthentication } = useContext(Context);
   const [search, setSearch] = useState("");
 
-  // const getAllJobs = async () => {
-  //   try {
-  //     const res = await axios.get(`http://localhost:2000/job/AllJobs`);
-  //     setAllJobs(res.data.job);
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // };
+  const sendMembers = async (id) => {
+    try {
+      const res = await axios.put(
+        `http://localhost:2000/user/members/${id}`,
+        { userId: user._id },
+
+        { headers: { Authorization: UserAuthentication } }
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const filteredJob = alljobs.filter((job) => {
     const term = search.toLowerCase();
@@ -54,8 +59,16 @@ export default function AllJobs() {
               key={job._id || index}
               className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900 to-gray-800 p-6 border border-white/10 shadow-lg hover:shadow-2xl transition duration-300"
             >
+              <Link
+                to={`/chat/${job.company._id}`}
+                className="relative z-10 w-full px-4 py-2 rounded-lg  font-medium hover:opacity-90 transition"
+                onClick={() => sendMembers(job.company._id)}
+              >
+                <RiChatVoiceAiFill className="text-[5vh]" />
+              </Link>
+
               {/* Header */}
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between mt-3 mb-4">
                 <h3 className="text-xl font-semibold text-white truncate">
                   {job.jobName}
                 </h3>
