@@ -37,7 +37,7 @@ const YourJobs = () => {
   const handleDeleteJob = (jobId) => {
     if (window.confirm("Are you sure you want to delete this job posting?")) {
       axios
-        .delete(`http://localhost:2000/company/deleteJob/${jobId}`, {
+        .delete(`http://localhost:2000/job/delJob/${jobId}`, {
           headers: { Authorization: Authentication },
         })
         .then(() => {

@@ -154,7 +154,11 @@ const acceptUser = async (req, res) => {
         if (comp.accept.includes(userId)) {
             return res.status(400).json({ msg: "user already accepted" })
         }
-        comp.reject = comp.reject.filter((user) => user._id.toString() !== userId)
+        // comp.reject = comp.reject.filter((user) => user._id.toString() !== userId)
+
+        if (comp.reject.includes(userId)) {
+            return res.status(400).json({ msg: "user rejected" })
+        }
         comp.accept.push(userId)
         await comp.save()
         const user = await User.findById(userId)
@@ -199,13 +203,13 @@ const rejectUser = async (req, res) => {
 
 const members = async (req, res) => {
     try {
+        const { userId } = req.body
         const { id } = req.params
-        const { compId } = req.body
 
 
 
-        const user = await User.findById(id)
-        const comp = await Company.findById(compId)
+        const user = await User.findById(userId)
+        const comp = await Company.findById(id)
 
         if (!user) {
             return res.status(400).json({ msg: "user do not exists" })
@@ -226,16 +230,23 @@ const members = async (req, res) => {
 
 const getMembers = async (req, res) => {
     try {
-        const { compId } = req.query
+        const { compId } = req.params;
+
         if (!compId) {
             return res.status(400).json({ msg: "compId is required" });
         }
-        const comp = await Company.findById(compId).populate("members")
-        return res.status(200).json({ msg: "members list", comp })
 
+        const comp = await Company.findById(compId).populate("members");
+
+        if (!comp) {
+            return res.status(404).json({ msg: "Company not found" });
+        }
+
+        return res.status(200).json({ msg: "members list", comp });
     } catch (error) {
-        console.log(error);
-
+        console.error(error);
+        return res.status(500).json({ msg: "Server error" });
     }
-}
+};
+
 module.exports = { members, getMembers, Registration, Login, getCompBYQuery, getCompById, updateProfile, getAllComp, getCompAllJobs, getComp, companyAppliedJobs, acceptUser, rejectUser }

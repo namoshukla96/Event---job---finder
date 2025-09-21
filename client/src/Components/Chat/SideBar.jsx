@@ -6,18 +6,14 @@ import { Link } from "react-router-dom";
 function SideBar() {
   const [userMembers, setUserMembers] = useState([]);
   const [compMembers, setCompMembers] = useState([]);
+
   const { UserAuthentication, user, Authentication, company } =
     useContext(Context);
 
   const userId = user?._id;
   const compId = company?._id;
 
-  useEffect(() => {
-    console.log("UserAuthentication", UserAuthentication);
-    console.log("Authentication", Authentication);
-  }, []);
-
-  // ✅ fetch user members
+  // ✅ fetch user members (companies the user belongs to)
   const getUserMembers = async () => {
     try {
       const res = await axios.get("http://localhost:2000/user/getMembers", {
@@ -25,25 +21,29 @@ function SideBar() {
         headers: { Authorization: UserAuthentication },
       });
       setUserMembers(res.data.members || []);
+      console.log("user members:", res.data.members);
     } catch (error) {
       console.log(error.response?.data || error.message);
     }
   };
 
-  // ✅ fetch company members
+  // ✅ fetch company members (users inside the company)
   const getCompanyMembers = async () => {
     try {
-      const res = await axios.get("http://localhost:2000/company/getMembers", {
-        params: { compId },
-        headers: { Authorization: Authentication },
-      });
-      setCompMembers(res.data.members || []);
+      const res = await axios.get(
+        `http://localhost:2000/company/getMembers/${compId}`,
+        {
+          headers: { Authorization: Authentication },
+        }
+      );
+      setCompMembers(res.data.comp?.members || []);
+      console.log("company members:", res.data.comp?.members);
     } catch (error) {
       console.log(error.response?.data || error.message);
     }
   };
 
-  // ✅ only run the correct one depending on context
+  // ✅ Only fetch according to login type
   useEffect(() => {
     if (user?._id) {
       getUserMembers();
@@ -59,7 +59,7 @@ function SideBar() {
       </h2>
 
       <div className="space-y-3">
-        {/* Render user members */}
+        {/* Render companies for a user */}
         {user &&
           userMembers.map((memb, index) => (
             <Link to={`/chat/${memb._id}`} key={index}>
@@ -69,7 +69,7 @@ function SideBar() {
             </Link>
           ))}
 
-        {/* Render company members */}
+        {/* Render users for a company */}
         {company &&
           compMembers.map((memb, index) => (
             <div

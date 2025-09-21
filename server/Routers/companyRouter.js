@@ -14,7 +14,7 @@ router.route("/getCompAllJobs/:id").get(controllers.getCompAllJobs)
 router.route("/companyAppliedJobs/:id").get(CompAuth, controllers.companyAppliedJobs)
 router.route("/acceptUser/:id").put(CompAuth, controllers.acceptUser)
 router.route("/members/:id").put(CompAuth, controllers.members)
-router.route("/getMembers").get(CompAuth, controllers.getMembers)
+router.route("/getMembers/:compId").get(CompAuth, controllers.getMembers)
 router.route("/rejectUser/:id").put(CompAuth, controllers.rejectUser)
 
 module.exports = router

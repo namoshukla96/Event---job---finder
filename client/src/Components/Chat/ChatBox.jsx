@@ -71,53 +71,72 @@ function ChatBox() {
       {/* Chat Area */}
       <div className="flex flex-col justify-between w-[65vw] h-[90vh] bg-[#122a47] rounded-2xl shadow-lg p-4">
         {/* Messages */}
+        {/* Messages */}
         <div className="flex-1 overflow-y-auto space-y-3 pr-2">
-          {chats.map((chat, index) => (
-            <div key={index} className="flex flex-col items-start">
-              {/* Text Message */}
-              {chat?.chat && (
-                <p className="px-4 py-2 rounded-xl max-w-sm bg-[#53eafd] text-[#0d2038] font-medium shadow">
-                  {chat.chat}
-                </p>
-              )}
+          {chats.map((chat, index) => {
+            const file =
+              chat.attachments && chat.attachments.length > 0
+                ? chat.attachments[0]
+                : null;
 
-              {/* File Message */}
-              {chat.preview && (
-                <div className="flex items-center space-x-3 bg-[#1a365d] border border-[#53eafd]/40 shadow rounded-xl p-3 max-w-md">
-                  {chat.file?.type?.startsWith("image") ? (
-                    <img
-                      src={chat.attachments?.url}
-                      alt="uploaded"
-                      className="w-32 h-32 object-cover rounded-md border border-[#53eafd]/30"
-                    />
-                  ) : (
-                    <div className="flex items-center justify-between w-full">
-                      <div className="flex items-center space-x-2">
-                        <span className="bg-[#53eafd] text-[#0d2038] px-2 py-1 rounded font-bold">
-                          📄
-                        </span>
+            return (
+              <div
+                key={index}
+                className={`flex flex-col ${
+                  chat.sender === user._id ? "items-end" : "items-start"
+                }`}
+              >
+                {/* Text Message */}
+                {chat?.chat && (
+                  <p
+                    className={`px-4 py-2 rounded-xl max-w-sm shadow ${
+                      chat.sender === user._id
+                        ? "bg-[#53eafd] text-[#0d2038]"
+                        : "bg-[#1a365d] text-white"
+                    }`}
+                  >
+                    {chat.chat}
+                  </p>
+                )}
+
+                {/* File Message */}
+                {file && (
+                  <div className="flex items-center space-x-3 bg-[#1a365d] border border-[#53eafd]/40 shadow rounded-xl p-3 max-w-md mt-1">
+                    {file.fileType?.startsWith("image") ? (
+                      <img
+                        src={file.url}
+                        alt={file.fileName}
+                        className="w-32 h-32 object-cover rounded-md border border-[#53eafd]/30"
+                      />
+                    ) : (
+                      <div className="flex items-center justify-between w-full">
+                        <div className="flex items-center space-x-2">
+                          <span className="bg-[#53eafd] text-[#0d2038] px-2 py-1 rounded font-bold">
+                            📄
+                          </span>
+                          <a
+                            href={file.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm text-[#53eafd] font-medium truncate hover:underline max-w-[120px]"
+                          >
+                            {file.fileName}
+                          </a>
+                        </div>
                         <a
-                          href={chat.preview}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-[#53eafd] font-medium truncate hover:underline max-w-[120px]"
+                          href={file.url}
+                          download={file.fileName}
+                          className="text-[#53eafd] hover:text-white text-lg transition"
                         >
-                          {chat.file?.name}
+                          ⬇️
                         </a>
                       </div>
-                      <a
-                        href={chat.preview}
-                        download={chat.file?.name}
-                        className="text-[#53eafd] hover:text-white text-lg transition"
-                      >
-                        ⬇️
-                      </a>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          ))}
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {/* Input Area */}
