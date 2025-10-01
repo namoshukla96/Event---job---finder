@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 import { Context } from "../../Context";
+import Navbar from "./Navbar";
 
 function UpdateJob() {
   const { Authentication } = useContext(Context);
@@ -66,7 +67,8 @@ function UpdateJob() {
     }
   };
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1e293b] via-[#0f172a] to-[#020617] flex items-center justify-center p-6 text-white">
+    <div className="min-h-screen bg-gradient-to-br from-[#1e293b] via-[#0f172a] to-[#020617]  flex-col items-center justify-center p-6 text-white">
+      <Navbar />
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-2xl bg-white/5 backdrop-blur-lg rounded-3xl border border-white/10 shadow-2xl p-8 space-y-6 transition-all duration-500 animate-fadeIn"

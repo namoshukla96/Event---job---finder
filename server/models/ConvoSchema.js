@@ -3,14 +3,15 @@ const mongoose = require("mongoose")
 
 
 const ConvoSchema = new mongoose.Schema({
-    receiver: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User"
-    },
     sender: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User"
+        id: { type: mongoose.Schema.Types.ObjectId, required: true },
+        model: { type: String, enum: ["User", "Company"], required: true },
     },
+    receiver: {
+        id: { type: mongoose.Schema.Types.ObjectId, required: true },
+        model: { type: String, enum: ["User", "Company"], required: true },
+    },
+
     chat: {
         type: String
     },

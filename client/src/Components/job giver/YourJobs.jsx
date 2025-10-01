@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { useParams, Link, useNavigate } from "react-router-dom";
+import Navbar from "./Navbar";
 import { Context } from "../../Context";
 import { motion } from "framer-motion";
 import { FaEdit } from "react-icons/fa";
@@ -9,7 +10,7 @@ const YourJobs = () => {
   const [loading, setLoading] = useState(true);
   const [selectedJob, setSelectedJob] = useState(null);
   const { id } = useParams();
-  const { Authentication } = useContext(Context);
+  const { Authentication, company } = useContext(Context);
   const [jobs, setJobs] = useState([]);
   const navigate = useNavigate();
   const getCompAllJobs = async () => {
@@ -109,7 +110,8 @@ const YourJobs = () => {
     );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-950 via-indigo-950 to-gray-900 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-950 via-indigo-950 to-gray-900 pb-12 px-4">
+      <Navbar />
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -177,11 +179,15 @@ const YourJobs = () => {
                 <span className="px-3 py-1 bg-cyan-900 bg-opacity-40 text-cyan-300 text-xs rounded-full font-medium">
                   {job.jobType}
                 </span>
-                <Link to={`/updateJob/${job._id}`}>
-                  <span>
-                    <FaEdit />
-                  </span>
-                </Link>
+                {company._id === job.company._id ? (
+                  <Link to={`/updateJob/${job._id}`}>
+                    <span>
+                      <FaEdit className="text-zinc-100 text-[3vh]" />
+                    </span>
+                  </Link>
+                ) : (
+                  <></>
+                )}
               </div>
 
               <div className="space-y-3 text-sm text-blue-200 mb-6">

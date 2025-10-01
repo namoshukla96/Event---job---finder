@@ -4,7 +4,7 @@ import { Context } from "../../Context";
 import { FaBuilding } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
-
+import Navbar from "./Navbar";
 function UpdateCompanyProfile() {
   const { company, Authentication } = useContext(Context);
   const { id } = useParams();
@@ -52,7 +52,9 @@ function UpdateCompanyProfile() {
     }
   };
   return (
-    <div className="flex w-screen items-center justify-center min-h-screen bg-gradient-to-br from-blue-300 via-indigo-300 to-purple-300 p-4">
+    <div className="   min-h-screen bg-gradient-to-br from-blue-300 via-indigo-300 to-purple-300 p-4">
+      <Navbar />
+      <div className="flex w-screen items-center justify-center"></div>
       <form
         onSubmit={handleSubmit}
         className="bg-white shadow-lg rounded-lg p-6 w-full max-w-md space-y-4"

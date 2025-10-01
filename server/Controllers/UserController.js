@@ -225,11 +225,10 @@ const members = async (req, res) => {
             return res.status(400).json({ msg: "company do not exists" })
         }
         if (user.members.includes(comp._id) || comp.members.includes(user._id)) {
-            return res.status(400).json({ msg: "Already a member" });
-
+            return
         }
-        user.members.push(comp._id)
-        comp.members.push(user._id)
+        user.members.push(comp)
+        comp.members.push(user)
         await user.save()
         await comp.save()
         return res.status(200).json({ msg: "member added successfully" })

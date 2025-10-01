@@ -8,7 +8,7 @@ import AboutUs from "./AboutUs";
 import { Context } from "./Context";
 
 export default function Home() {
-  const { user } = useContext(Context);
+  const { user, company } = useContext(Context);
   return (
     <div className="min-h-screen w-screen bg-gradient-to-br from-[#0a1a2f] to-[#121c36] text-white px-6 py-16 flex flex-col items-center">
       <motion.div
@@ -42,12 +42,21 @@ export default function Home() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.6, duration: 0.6 }}
         >
-          <Link
-            to="/compRegistration"
-            className="bg-cyan-300 hover:bg-cyan-400 text-[#0a1a2f] font-semibold px-6 py-3 rounded-full transition duration-300 shadow-lg hover:scale-105"
-          >
-            🎯 Hire Talent
-          </Link>
+          {company ? (
+            <Link
+              to="/compLanding"
+              className="bg-cyan-300 hover:bg-cyan-400 text-[#0a1a2f] font-semibold px-6 py-3 rounded-full transition duration-300 shadow-lg hover:scale-105"
+            >
+              🎯 Hire Talent
+            </Link>
+          ) : (
+            <Link
+              to="/compRegistration"
+              className="bg-cyan-300 hover:bg-cyan-400 text-[#0a1a2f] font-semibold px-6 py-3 rounded-full transition duration-300 shadow-lg hover:scale-105"
+            >
+              🎯 Hire Talent
+            </Link>
+          )}
           {user ? (
             <Link
               to="/userLanding"

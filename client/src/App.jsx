@@ -15,6 +15,7 @@ import AboutJob from "./Components/job seeker/AboutJob";
 import AllJobs from "./Components/job seeker/AllJobs";
 import UserProfile from "./Components/job seeker/userProfile";
 import CompanyProfile from "./Components/job giver/CompanyProfile";
+import UpdateUserProfile from "./Components/job seeker/UpdateUserProfile";
 import UpdateJob from "./Components/job giver/UpdateJob";
 import UpdateCompanyProfile from "./Components/job giver/UpdateCompanyProfile";
 import { SiChatbot } from "react-icons/si";
@@ -40,12 +41,15 @@ function App() {
           <Route path="/userLogin" element={<UserLogin />} />
           <Route path="/userLanding" element={<UserLanding />} />
           <Route path="/userApplied/:id" element={<UserApplied />} />
-          <Route path="/aboutJob/:id" element={<AboutJob />} /> v
+          <Route path="/aboutJob/:id" element={<AboutJob />} />
           <Route path="/allJobs" element={<AllJobs />} />
           <Route path="/profile/:id" element={<UserProfile />} />
-          <Route path="/updateProfile/:id" element={<UserProfile />} />
+          <Route
+            path="/updateUserProfile/:id"
+            element={<UpdateUserProfile />}
+          />
           {/* Converstation */}
-          <Route path="/chat/:id" element={<ChatBox />} />
+          <Route path="/chat/:id/:type" element={<ChatBox />} />
           {/* <Route /> */}
         </Routes>
         {/* <Link to={"/chat"}>

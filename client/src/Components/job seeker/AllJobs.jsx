@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Briefcase, MapPin, Calendar, DollarSign, Users } from "lucide-react";
 import { Context } from "../../Context";
 import { RiChatVoiceAiFill } from "react-icons/ri";
+import UserNavbar from "./UserNavbar";
 
 export default function AllJobs() {
   const { alljobs, user, UserAuthentication } = useContext(Context);
@@ -35,6 +36,7 @@ export default function AllJobs() {
 
   return (
     <div className="max-w-6xl mx-auto mt-12 px-4">
+      <UserNavbar />
       <h2 className="text-3xl font-extrabold text-center bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text mb-12">
         📋 Explore Event Management Jobs
       </h2>
@@ -60,7 +62,7 @@ export default function AllJobs() {
               className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-gray-900 to-gray-800 p-6 border border-white/10 shadow-lg hover:shadow-2xl transition duration-300"
             >
               <Link
-                to={`/chat/${job.company._id}`}
+                to={`/chat/${job.company._id}/Company`}
                 className="relative z-10 w-full px-4 py-2 rounded-lg  font-medium hover:opacity-90 transition"
                 onClick={() => sendMembers(job.company._id)}
               >
@@ -123,13 +125,23 @@ export default function AllJobs() {
               )}
 
               {/* Apply Button */}
+
               <div className="mt-6">
-                <Link
-                  to={`/aboutJob/${job._id}`}
-                  className="relative z-10 w-full px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 text-white font-medium hover:opacity-90 transition"
-                >
-                  Apply Now
-                </Link>
+                {user?.appliedJobs?.includes(job._id) ? (
+                  <button
+                    disabled
+                    className="w-full px-4 py-2 rounded-lg bg-gray-500 text-white font-medium cursor-not-allowed"
+                  >
+                    ✅ Applied{" "}
+                  </button>
+                ) : (
+                  <Link
+                    to={`/aboutJob/${job._id}`}
+                    className="relative z-10 w-full px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 text-white font-medium hover:opacity-90 transition"
+                  >
+                    Apply Now
+                  </Link>
+                )}
               </div>
 
               {/* Hover Glow Effect */}

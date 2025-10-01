@@ -62,7 +62,7 @@ function SideBar() {
         {/* Render companies for a user */}
         {user &&
           userMembers.map((memb, index) => (
-            <Link to={`/chat/${memb._id}`} key={index}>
+            <Link to={`/chat/${memb._id}/Company`} key={index}>
               <div className="p-3 my-2 rounded-xl bg-[#122a47] border border-[#53eafd]/30 hover:bg-[#1a365d] hover:border-[#53eafd] transition duration-300 cursor-pointer">
                 <h1 className="text-white font-semibold">{memb.companyName}</h1>
               </div>
@@ -72,12 +72,11 @@ function SideBar() {
         {/* Render users for a company */}
         {company &&
           compMembers.map((memb, index) => (
-            <div
-              key={index}
-              className="p-3 my-2 rounded-xl bg-[#122a47] border border-[#53eafd]/30 hover:bg-[#1a365d] hover:border-[#53eafd] transition duration-300 cursor-pointer"
-            >
-              <h1 className="text-white font-semibold">{memb.username}</h1>
-            </div>
+            <Link to={`/chat/${memb._id}/User`} key={index}>
+              <div className="p-3 my-2 rounded-xl bg-[#122a47] border border-[#53eafd]/30 hover:bg-[#1a365d] hover:border-[#53eafd] transition duration-300 cursor-pointer">
+                <h1 className="text-white font-semibold">{memb.username}</h1>
+              </div>
+            </Link>
           ))}
       </div>
     </div>

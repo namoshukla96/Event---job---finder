@@ -1,14 +1,18 @@
 import React, { useState, useContext } from "react";
 import axios from "axios";
 import { Context } from "../../Context";
+import { useNavigate } from "react-router-dom";
 
 const CompanyLogin = () => {
-  const { getCompToken } = useContext(Context);
+  // ACTION: Get the new 'storeCompanyData' function from the context.
+  const { getCompToken, storeCompanyData } = useContext(Context);
+
   const [form, setForm] = useState({
     email: "",
     password: "",
   });
   const [message, setMessage] = useState("");
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -18,11 +22,23 @@ const CompanyLogin = () => {
     e.preventDefault();
     try {
       const res = await axios.post(`http://localhost:2000/company/Login`, form);
-      setMessage(res.data.exists);
+
+      // Check if the server response includes the token AND the company object
+
+      // Step 1: Save the token (as before)
       getCompToken(res.data.token);
-      navigate("/compLanding/:id");
+
+      // Step 2 (THE FIX): Save the full company object to the global state.
+
+      // Step 3: Navigate to the landing page
+      navigate("/compLanding");
     } catch (err) {
-      setMessage(err.response?.data?.exists || "Login failed");
+      console.error(err);
+      // Provide more specific error messages if possible from err.response.data
+      setMessage(
+        err.response?.data?.msg ||
+          "Login failed. Please check your credentials."
+      );
     }
   };
 

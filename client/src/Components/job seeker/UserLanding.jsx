@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import UserNavbar from "./UserNavbar";
@@ -6,7 +6,7 @@ import { Context } from "../../Context";
 
 const UserLanding = () => {
   const navigate = useNavigate();
-  const { user, alljobs, applyJob, apply } = useContext(Context);
+  const { user, alljobs, applyJob } = useContext(Context);
 
   return (
     <div className="relative w-screen min-h-screen bg-gradient-to-br from-blue-950 via-indigo-950 to-cyan-900 flex flex-col overflow-hidden">
@@ -35,7 +35,8 @@ const UserLanding = () => {
           transition={{ duration: 1 }}
           className="text-5xl md:text-6xl font-extrabold mb-4 tracking-tight"
         >
-          Welcome Back, <span className="text-yellow-300">{user.username}</span>
+          Welcome Back,{" "}
+          <span className="text-yellow-300">{user?.username || "User"}</span>
         </motion.h1>
 
         <motion.p
@@ -66,7 +67,7 @@ const UserLanding = () => {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => navigate(`/profile/${user._id}`)}
+            onClick={() => navigate(`/profile/${user?._id}`)}
             className="px-8 py-3 bg-white text-blue-700 font-bold rounded-full shadow-lg hover:shadow-2xl transition-all"
           >
             👤 View Profile
@@ -84,31 +85,47 @@ const UserLanding = () => {
         <h2 className="text-2xl font-bold text-white mb-6 drop-shadow-lg flex items-center gap-2">
           ✨ Latest Jobs for You
         </h2>
-        <div className="grid gap-6 md:grid-cols-3">
-          {alljobs.map((job, index) => (
-            <motion.div
-              key={index}
-              whileHover={{ scale: 1.05, y: -5 }}
-              transition={{ type: "spring", stiffness: 200 }}
-              className="p-5 bg-white/70 backdrop-blur-md rounded-xl shadow-lg hover:shadow-2xl transition border border-white/40"
-            >
-              <h3 className="text-lg font-semibold text-blue-900">
-                {job?.jobName}
-              </h3>
-              <p className="text-sm text-gray-700">
-                {job.company?.companyName}
-              </p>
-              <p className="text-sm text-gray-500">{job.location}</p>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => applyJob(job._id)}
-                className="mt-4 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg shadow hover:bg-blue-700 transition"
+
+        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+          {alljobs && alljobs.length > 0 ? (
+            alljobs.map((job) => (
+              <motion.div
+                key={job._id}
+                whileHover={{ scale: 1.05, y: -5 }}
+                transition={{ type: "spring", stiffness: 200 }}
+                className="p-5 bg-white/70 backdrop-blur-md rounded-xl shadow-lg hover:shadow-2xl transition border border-white/40"
               >
-                {apply ? "Apply Now" : "Applied "}
-              </motion.button>
-            </motion.div>
-          ))}
+                <h3 className="text-lg font-semibold text-blue-900">
+                  {job?.jobName}
+                </h3>
+                <p className="text-sm text-gray-700">
+                  {job.company?.companyName}
+                </p>
+                <p className="text-sm text-gray-500">{job.location}</p>
+
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => navigate(`/aboutJob/${job._id}`)}
+                  className={`mt-4 px-4 py-2 text-white text-sm font-medium rounded-lg shadow transition
+                    ${
+                      user?.appliedJobs?.includes(job._id)
+                        ? "bg-gray-500 cursor-not-allowed"
+                        : "bg-blue-600 hover:bg-blue-700"
+                    }`}
+                  disabled={user?.appliedJobs?.includes(job._id)}
+                >
+                  {user?.appliedJobs?.includes(job._id)
+                    ? "Applied ✅"
+                    : "View & Apply"}
+                </motion.button>
+              </motion.div>
+            ))
+          ) : (
+            <p className="text-white/80 italic">
+              No jobs available right now 🚀
+            </p>
+          )}
         </div>
       </motion.div>
     </div>

@@ -20,23 +20,33 @@ const Registration = async (req, res) => {
 
 const Login = async (req, res) => {
     try {
-        const { email, password } = req.body
-        const exists = await Company.findOne({ email })
-        if (!exists) {
-            return res.status(400).json({ msg: "company  is not found" })
+        const { email, password } = req.body;
+        const companyDocument = await Company.findOne({ email });
+
+        if (!companyDocument) {
+            return res.status(404).json({ msg: "Company not found" });
         }
-        const CompPassword = await exists.comparePassword(password)
-        if (!CompPassword) {
-            return res.status(400).json({ msg: "incorrect password" })
+
+        const isPasswordCorrect = await companyDocument.comparePassword(password);
+        if (!isPasswordCorrect) {
+            return res.status(401).json({ msg: "Incorrect password" });
         }
-        const token = await exists.generateToken()
-        return res.status(200).json({ exists, token, msg: "Company login successfully" })
+
+        const token = await companyDocument.generateToken();
+
+        // THIS IS THE FIX: The response now includes the 'company' object,
+        // which your frontend needs.
+        return res.status(200).json({
+            msg: "Company login successfully",
+            token: token,
+            company: companyDocument // Sending the full company document
+        });
 
     } catch (error) {
         console.log(error);
-
+        res.status(500).json({ msg: "Server error during login" });
     }
-}
+};
 
 const getCompById = async (req, res) => {
     try {
@@ -214,7 +224,7 @@ const members = async (req, res) => {
         if (!user) {
             return res.status(400).json({ msg: "user do not exists" })
         }
-        if (user.members.includes(comp) || comp.members.includes(user)) {
+        if (user.members.includes(comp._id) || comp.members.includes(user._id)) {
             return
         }
         user.members.push(comp)

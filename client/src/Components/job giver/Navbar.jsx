@@ -13,10 +13,10 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="w-full bg-gradient-to-r from-blue-800 via-indigo-800 to-purple-800 shadow-xl px-6 py-4 flex items-center justify-between text-white relative">
+    <nav className="w-full  shadow-xl px-6 py-4 flex items-center justify-between text-white relative">
       {/* Logo / Title */}
       <Link
-        to="/"
+        to="/compLanding"
         className="text-2xl font-bold tracking-wide flex items-center group"
       >
         <span className="text-cyan-400 group-hover:text-cyan-300 transition-colors duration-300">

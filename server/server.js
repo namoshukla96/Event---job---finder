@@ -19,7 +19,7 @@ const { Readable } = require("stream");
 
 const cors = require("cors")
 
-const { saveMessage } = require("./services/convoService");
+const saveMessage = require("./services/convoService");
 
 const app = express()
 
@@ -75,51 +75,52 @@ const io = new Server(server, { cors: CorsOptions });
 io.on('connection', (socket) => {
 
     console.log('⚡ User connected:', socket.id);
+    const entityId = socket.handshake.auth.entityId;
 
-
-
-    const userId = socket.handshake?.auth?.userId;
-
-    if (userId) {
-
-        socket.join(userId);
-
-        console.log(`📥 User ${userId} joined room ${userId}`);
-
+    if (entityId) {
+        socket.join(entityId);
+        console.log(`✅ Socket ${socket.id} joined room: ${entityId}`);
     }
 
 
 
-    socket.on("getMessages", async ({ senderId, receiverId }) => {
-
+    socket.on("getMessages", async (data) => {
         try {
+            // 1. Accept the full payload from the frontend.
+            const { senderId, senderModel, receiver } = data;
 
+            // Basic validation to ensure data is present.
+            if (!senderId || !senderModel || !receiver || !receiver.id || !receiver.model) {
+                throw new Error("Invalid payload for getMessages");
+            }
+
+            // 2. Use a query that works with a polymorphic schema.
+            // This finds all messages between the two parties, regardless of who sent them.
             const messages = await Convo.find({
-
                 $or: [
-
-                    { sender: senderId, receiver: receiverId },
-
-                    { sender: receiverId, receiver: senderId },
-
-                ]
-
+                    {
+                        "sender.id": senderId,
+                        "sender.model": senderModel,
+                        "receiver.id": receiver.id,
+                        "receiver.model": receiver.model,
+                    },
+                    {
+                        "sender.id": receiver.id,
+                        "sender.model": receiver.model,
+                        "receiver.id": senderId,
+                        "receiver.model": senderModel,
+                    },
+                ],
             }).sort({ createdAt: 1 });
 
+            console.log(`✅ STEP 3 [BACKEND]: Database found ${messages.length} messages.`);
 
-
-            io.to(senderId).emit("messagesHistory", messages);
-
-            io.to(receiverId).emit("messagesHistory", messages);
+            socket.emit("messagesHistory", messages);
 
         } catch (error) {
-
             console.error('🔥 socket getMessages error:', error);
-
             socket.emit('sendError', { message: error.message || 'Failed to fetch messages' });
-
         }
-
     });
 
 
@@ -129,45 +130,31 @@ io.on('connection', (socket) => {
     // Send a new message
 
     // Inside your socket.on('sendMessages', ...) handler
-    socket.on('sendMessages', async (data) => {
+    socket.on("sendMessages", async (data) => {
         try {
-            let attachments = []; // Initialize as an empty array
+            console.log("sendMessages received:", data);
 
-            // Step 1: Handle the file upload here
-            if (data.file) {
-                console.log("File detected, uploading to Cloudinary...");
-                const uploadResponse = await cloudinary.uploader.upload(data.file, {
-                    resource_type: "auto",
-                });
-                console.log("Cloudinary upload successful.");
+            // 1. Save the incoming message to the database
+            const savedMessage = await saveMessage(data);
 
-                // Step 2: Push the complete attachment object into the array
-                attachments.push({
-                    url: uploadResponse.secure_url,
-                    public_id: uploadResponse.public_id,
-                    fileType: data.fileType,
-                    fileName: data.fileName,
-                });
+            // 2. --- THIS IS THE FIX ---
+            // Make sure you are emitting the 'savedMessage' OBJECT, not a callback.
+            if (savedMessage) {
+                // Send the saved message to the receiver's private room
+                socket.to(data.receiver.id).emit("receiveMessage", savedMessage);
+
+                // Send the saved message back to the sender so their UI updates
+                socket.emit("receiveMessage", savedMessage);
+
+                console.log("Message broadcasted successfully to sender and receiver.", savedMessage);
             }
 
-            // Step 3: Prepare the final payload for the database
-            const messagePayload = {
-                sender: data.sender,
-                receiver: data.receiver,
-                text: data.text,
-                attachments: attachments, // This is now a correctly formatted array
-            };
-
-            // Step 4: Call the service to save the final payload
-            const savedMessage = await saveMessage(messagePayload);
-
-            // Step 5: Emit the result to the clients
-            io.to(data.receiver).to(data.sender).emit('receiveMessage', savedMessage);
-
-        } catch (error) {
-            console.error('🔥 socket sendMessages error:', error);
+        } catch (err) {
+            console.error("🔥 socket sendMessages error:", err);
+            socket.emit("sendError", { message: "Failed to send message." });
         }
     });
+
 
 
 

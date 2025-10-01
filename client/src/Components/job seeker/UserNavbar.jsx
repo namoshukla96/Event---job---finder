@@ -15,7 +15,7 @@ const UserNavbar = () => {
     >
       {/* Logo / Brand */}
       <Link
-        to="/"
+        to="/userLanding"
         className="text-xl text-white font-bold tracking-wide hover:text-zinc-800 transition-colors"
       >
         EventEase Company

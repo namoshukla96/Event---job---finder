@@ -1,0 +1,36 @@
+// A utility function, maybe in a services/chatService.js file
+
+const Convo = require('../models/ConvoSchema'); // Adjust path
+
+async function saveMessage(data) {
+    try {
+        const { sender, receiver, text, attachments } = data;
+
+        // Ensure sender and receiver objects are structured correctly
+        if (!sender || !sender.id || !sender.model || !receiver || !receiver.id || !receiver.model) {
+            throw new Error("Invalid sender or receiver data");
+        }
+
+        const newMessage = new Convo({
+            sender: {
+                id: sender.id,
+                model: sender.model // e.g., "User" or "Company"
+            },
+            receiver: {
+                id: receiver.id,
+                model: receiver.model
+            },
+            text: text,
+            attachments: attachments, // The payload from the frontend matches this structure
+        });
+
+        await newMessage.save();
+
+        // The saved document is what should be emitted back
+        return newMessage;
+
+    } catch (error) {
+        console.error("Error saving message:", error);
+        throw error; // Propagate error to the socket handler
+    }
+}

@@ -3,6 +3,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import { Context } from "../../Context";
+import UserNavbar from "./UserNavbar";
 
 export default function UserApplied() {
   const { UserAuthentication } = useContext(Context);
@@ -41,6 +42,7 @@ export default function UserApplied() {
 
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-black via-gray-900 to-purple-900 text-white p-8 font-sans">
+      <UserNavbar />
       <h1 className="text-3xl font-extrabold mb-8 border-b border-gray-700 pb-3">
         📋 Your Applied Jobs
       </h1>
