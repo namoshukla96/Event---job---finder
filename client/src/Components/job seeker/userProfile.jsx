@@ -21,9 +21,9 @@ export default function UserProfile() {
   }, []);
 
   return (
-    <div className="min-h-screen  bg-[#e0e5ec] p-6">
+    <div className="min-h-screen  bg-[#e0e5ec] ">
       <UserNavbar />
-      <div className="flex items-center justify-center">
+      <div className="flex p-6  items-center justify-center">
         <div
           className="relative w-full max-w-lg p-8 rounded-3xl text-[#333]
         bg-[#e0e5ec] shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff]"

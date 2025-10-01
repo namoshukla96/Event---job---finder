@@ -22,7 +22,6 @@ function UpdateUserProfile() {
     preview: null,
   });
 
-  // ✅ Populate form with user data once
   useEffect(() => {
     if (user) {
       setForm({
@@ -80,20 +79,22 @@ function UpdateUserProfile() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+    <div className="min-h-screen bg-[#e0e5ec]">
       <UserNavbar />
-      <div className="flex items-center justify-center">
+      <div className="flex items-center justify-center mt-6 px-4">
         <form
           onSubmit={handleSubmit}
-          className="bg-white shadow-lg rounded-2xl p-8 max-w-lg w-full"
+          className="bg-[#e0e5ec] shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff] rounded-3xl p-8 max-w-lg w-full"
         >
           {/* Avatar */}
           <div className="flex flex-col items-center">
-            <img
-              src={form.preview || "https://via.placeholder.com/150"}
-              alt={form.username}
-              className="w-32 h-32 rounded-full border-4 border-blue-500 shadow-md object-cover"
-            />
+            <div className="w-32 h-32 rounded-full p-1 bg-[#e0e5ec] shadow-[8px_8px_16px_#c3c7ce,-8px_-8px_16px_#ffffff]">
+              <img
+                src={form.preview || "https://via.placeholder.com/150"}
+                alt={form.username}
+                className="w-full h-full rounded-full object-cover"
+              />
+            </div>
             <input
               type="file"
               name="avatar"
@@ -106,70 +107,62 @@ function UpdateUserProfile() {
           {/* Basic Info */}
           <input
             name="username"
-            className="mt-4 w-full border p-2 rounded"
+            className="mt-4 w-full p-2 rounded-xl bg-[#e0e5ec] shadow-[inset_5px_5px_10px_#c3c7ce,inset_-5px_-5px_10px_#ffffff] focus:outline-none"
             value={form.username}
             onChange={handleChange}
             placeholder="Username"
           />
           <input
             name="email"
-            className="mt-2 w-full border p-2 rounded"
+            className="mt-2 w-full p-2 rounded-xl bg-[#e0e5ec] shadow-[inset_5px_5px_10px_#c3c7ce,inset_-5px_-5px_10px_#ffffff] focus:outline-none"
             value={form.email}
             onChange={handleChange}
             placeholder="Email"
           />
           <input
             name="phone"
-            className="mt-2 w-full border p-2 rounded"
+            className="mt-2 w-full p-2 rounded-xl bg-[#e0e5ec] shadow-[inset_5px_5px_10px_#c3c7ce,inset_-5px_-5px_10px_#ffffff] focus:outline-none"
             value={form.phone}
             onChange={handleChange}
             placeholder="Phone"
           />
 
           {/* About */}
-          <div className="mt-4">
-            <h2 className="text-lg font-semibold text-gray-700 mb-2">About</h2>
-            <textarea
-              name="about"
-              className="w-full border p-2 rounded"
-              value={form.about}
-              onChange={handleChange}
-              placeholder="Write something about yourself..."
-            />
-          </div>
+          <textarea
+            name="about"
+            className="mt-4 w-full p-2 rounded-xl bg-[#e0e5ec] shadow-[inset_5px_5px_10px_#c3c7ce,inset_-5px_-5px_10px_#ffffff] focus:outline-none"
+            value={form.about}
+            onChange={handleChange}
+            placeholder="Write something about yourself..."
+          />
 
           {/* Skills */}
           {form.skills.length > 0 && (
-            <div className="mt-4">
-              <h2 className="text-lg font-semibold text-gray-700 mb-2">
-                Skills
-              </h2>
-              <div className="flex flex-wrap gap-2">
-                {form.skills.map((skill, index) => (
-                  <input
-                    key={index}
-                    className="px-3 py-1 text-sm bg-blue-100 text-blue-600 font-medium rounded-full"
-                    value={skill}
-                    onChange={(e) => {
-                      const newSkills = [...form.skills];
-                      newSkills[index] = e.target.value;
-                      setForm({ ...form, skills: newSkills });
-                    }}
-                  />
-                ))}
-              </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {form.skills.map((skill, index) => (
+                <input
+                  key={index}
+                  className="px-3 py-1 text-sm bg-[#e0e5ec] text-[#6c63ff] font-medium rounded-full shadow-[5px_5px_10px_#c3c7ce,-5px_-5px_10px_#ffffff] focus:outline-none"
+                  value={skill}
+                  onChange={(e) => {
+                    const newSkills = [...form.skills];
+                    newSkills[index] = e.target.value;
+                    setForm({ ...form, skills: newSkills });
+                  }}
+                />
+              ))}
             </div>
           )}
 
           {/* Resume/PDF */}
           <div className="mt-4">
-            <label className="block text-gray-700 font-medium mb-1">
+            <label className="block text-[#00bfa6] font-semibold mb-1">
               Resume (PDF)
             </label>
             <div className="flex items-center gap-3">
               <label
                 htmlFor="pdfInput"
-                className="flex items-center gap-2 bg-indigo-500 text-white px-4 py-2 rounded-lg cursor-pointer hover:bg-indigo-600 transition shadow-md"
+                className="flex items-center gap-2 bg-[#e0e5ec] text-[#00bfa6] px-4 py-2 rounded-xl cursor-pointer shadow-[6px_6px_12px_#c3c7ce,-6px_-6px_12px_#ffffff] hover:shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] transition"
               >
                 <FaPaperclip /> Attach PDF
               </label>
@@ -190,7 +183,7 @@ function UpdateUserProfile() {
           {/* Submit */}
           <button
             type="submit"
-            className="mt-6 bg-indigo-500 text-white py-3 px-6 rounded-lg w-full hover:bg-indigo-600 transition duration-200 font-semibold shadow-lg"
+            className="mt-6 w-full py-3 rounded-2xl bg-[#e0e5ec] text-[#00bfa6] font-semibold shadow-[6px_6px_12px_#c3c7ce,-6px_-6px_12px_#ffffff] hover:shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] transition"
           >
             Save Changes
           </button>
