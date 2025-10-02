@@ -75,7 +75,7 @@ const Applied = () => {
 
   if (loading)
     return (
-      <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="flex justify-center items-center min-h-screen bg-[#e0e5ec]">
         <div className="text-center">
           <div className="w-14 h-14 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
           <p className="text-lg font-medium text-indigo-700">
@@ -87,10 +87,10 @@ const Applied = () => {
 
   if (!appliedUsers || appliedUsers.length === 0)
     return (
-      <div className=" max-h-screen bg-gradient-to-br from-gray-100 to-gray-200">
+      <div className="min-h-screen bg-[#e0e5ec]">
         <Navbar />
         <div className="flex justify-center items-center h-[90vh]">
-          <div className="text-center p-8 rounded-3xl shadow-xl bg-white max-w-md">
+          <div className="text-center p-8 rounded-3xl shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff] bg-[#e0e5ec] max-w-md">
             <h3 className="text-2xl font-bold text-gray-800 mb-3">
               🚀 No Applications Yet
             </h3>
@@ -103,7 +103,7 @@ const Applied = () => {
     );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-indigo-50">
+    <div className="min-h-screen bg-[#e0e5ec]">
       <Navbar />
       <div className="max-w-5xl mx-auto py-12 px-6">
         <div className="text-center mb-14">
@@ -121,7 +121,7 @@ const Applied = () => {
           {appliedUsers.map((user, index) => (
             <li
               key={index}
-              className="p-6 rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-transform transform hover:-translate-y-1 duration-300"
+              className="p-6 rounded-2xl bg-[#e0e5ec] shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff] hover:shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] transition-transform transform hover:-translate-y-1 duration-300"
             >
               <div className="flex flex-col md:flex-row md:items-center md:justify-between">
                 {/* User Info */}
@@ -152,8 +152,8 @@ const Applied = () => {
                     disabled={user?.status === "accepted"}
                     className={`px-5 py-2 rounded-lg font-medium transition transform hover:scale-105 ${
                       user?.status === "accepted"
-                        ? "bg-green-200 text-green-700 cursor-not-allowed"
-                        : "bg-green-500 hover:bg-green-400 text-white shadow"
+                        ? "bg-green-200 text-green-700 cursor-not-allowed shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff]"
+                        : "bg-green-500 hover:bg-green-400 text-white shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff]"
                     }`}
                   >
                     ✅ {user?.status === "accepted" ? "Accepted" : "Accept"}
@@ -164,8 +164,8 @@ const Applied = () => {
                     disabled={user?.status === "rejected"}
                     className={`px-5 py-2 rounded-lg font-medium transition transform hover:scale-105 ${
                       user?.status === "rejected"
-                        ? "bg-red-200 text-red-700 cursor-not-allowed"
-                        : "bg-red-500 hover:bg-red-400 text-white shadow"
+                        ? "bg-red-200 text-red-700 cursor-not-allowed shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff]"
+                        : "bg-red-500 hover:bg-red-400 text-white shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff]"
                     }`}
                   >
                     ❌ {user?.status === "rejected" ? "Rejected" : "Reject"}
@@ -175,7 +175,7 @@ const Applied = () => {
                     onClick={() =>
                       user?._id && navigate(`/profile/${user._id}`)
                     }
-                    className="px-5 py-2 rounded-lg font-medium bg-indigo-500 hover:bg-indigo-400 text-white shadow transition transform hover:scale-105"
+                    className="px-5 py-2 rounded-lg font-medium bg-indigo-500 hover:bg-indigo-400 text-white shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff] transition transform hover:scale-105"
                   >
                     👤 Profile
                   </button>
@@ -187,7 +187,7 @@ const Applied = () => {
                 <Link
                   to={`/chat/${user._id}/User`}
                   onClick={() => sendMembers(user._id)}
-                  className="flex items-center justify-center w-full gap-2 px-5 py-2 rounded-lg font-medium bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:from-indigo-400 hover:to-purple-400 shadow transition"
+                  className="flex items-center justify-center w-full gap-2 px-5 py-2 rounded-lg font-medium bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:from-indigo-400 hover:to-purple-400 shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff] transition"
                 >
                   <RiChatVoiceAiFill className="text-2xl" />
                   Start Chat
@@ -199,8 +199,8 @@ const Applied = () => {
                 <div
                   className={`mt-4 p-2 rounded-lg text-center font-medium ${
                     user?.status === "accepted"
-                      ? "bg-green-50 text-green-600 border border-green-200"
-                      : "bg-red-50 text-red-600 border border-red-200"
+                      ? "bg-green-50 text-green-600 border border-green-200 shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff]"
+                      : "bg-red-50 text-red-600 border border-red-200 shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff]"
                   }`}
                 >
                   Application {user?.status}

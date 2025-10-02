@@ -2,11 +2,11 @@ import React, { useState, useContext } from "react";
 import axios from "axios";
 import { Context } from "../../Context";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { FaBuilding, FaEnvelope, FaLock } from "react-icons/fa";
 
 const CompanyLogin = () => {
-  // ACTION: Get the new 'storeCompanyData' function from the context.
   const { getCompToken, storeCompanyData } = useContext(Context);
-
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -24,17 +24,20 @@ const CompanyLogin = () => {
       const res = await axios.post(`http://localhost:2000/company/Login`, form);
 
       // Check if the server response includes the token AND the company object
+      if (res.data.token && res.data.company) {
+        // Step 1: Save the token (as before)
+        getCompToken(res.data.token);
 
-      // Step 1: Save the token (as before)
-      getCompToken(res.data.token);
+        // Step 2 (THE FIX): Save the full company object to the global state.
+        storeCompanyData(res.data.company);
 
-      // Step 2 (THE FIX): Save the full company object to the global state.
-
-      // Step 3: Navigate to the landing page
-      navigate("/compLanding");
+        // Step 3: Navigate to the landing page
+        navigate("/compLanding");
+      } else {
+        setMessage("Invalid response from server. Please try again.");
+      }
     } catch (err) {
       console.error(err);
-      // Provide more specific error messages if possible from err.response.data
       setMessage(
         err.response?.data?.msg ||
           "Login failed. Please check your credentials."
@@ -43,74 +46,126 @@ const CompanyLogin = () => {
   };
 
   return (
-    <div className="min-h-screen w-screen flex items-center justify-center bg-gradient-to-br from-blue-300 via-indigo-300 to-purple-300 px-4">
-      <div className="bg-white shadow-lg rounded-xl w-full max-w-md p-8">
-        <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
-          Company Login
-        </h2>
+    <div className="min-h-screen w-screen flex items-center justify-center bg-[#e0e5ec] px-4">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9, y: 50 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="relative rounded-3xl p-8 w-full max-w-md
+          bg-[#e0e5ec] shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff] 
+          hover:shadow-[inset_8px_8px_16px_#c3c7ce,inset_-8px_-8px_16px_#ffffff] 
+          transition"
+      >
+        {/* Header with Icon */}
+        <motion.div
+          className="flex flex-col items-center mb-8"
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2 }}
+        >
+          <div
+            className="p-4 rounded-full
+            bg-[#e0e5ec] shadow-[6px_6px_12px_#c3c7ce,-6px_-6px_12px_#ffffff]
+            text-[#6c63ff] mb-4"
+          >
+            <FaBuilding className="text-2xl" />
+          </div>
+          <h2 className="text-2xl font-extrabold text-center bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text">
+            Company Login
+          </h2>
+        </motion.div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-6">
           {/* Email */}
           <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
+            <label className="block mb-2 text-sm font-medium text-[#6c63ff]">
               Email Address
             </label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              value={form.email}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-2 text-zinc-700 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
+            <div className="relative">
+              <FaEnvelope className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#6c63ff]" />
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                value={form.email}
+                onChange={handleChange}
+                required
+                className="w-full pl-12 pr-4 py-3 rounded-xl 
+                  bg-[#e0e5ec] shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff]
+                  text-[#333] placeholder-gray-500 border-none focus:outline-none
+                  focus:shadow-[inset_8px_8px_16px_#c3c7ce,inset_-8px_-8px_16px_#ffffff]"
+              />
+            </div>
           </div>
 
           {/* Password */}
           <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
+            <label className="block mb-2 text-sm font-medium text-[#6c63ff]">
               Password
             </label>
-            <input
-              id="password"
-              type="password"
-              name="password"
-              placeholder="Enter your password"
-              value={form.password}
-              onChange={handleChange}
-              required
-              className="w-full text-zinc-700 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
+            <div className="relative">
+              <FaLock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#6c63ff]" />
+              <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                value={form.password}
+                onChange={handleChange}
+                required
+                className="w-full pl-12 pr-4 py-3 rounded-xl 
+                  bg-[#e0e5ec] shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff]
+                  text-[#333] placeholder-gray-500 border-none focus:outline-none
+                  focus:shadow-[inset_8px_8px_16px_#c3c7ce,inset_-8px_-8px_16px_#ffffff]"
+              />
+            </div>
           </div>
 
-          {/* Submit */}
-          <button
+          {/* Submit Button */}
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             type="submit"
-            className="w-full py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors duration-300"
+            className="w-full py-3 rounded-xl text-lg font-semibold transition-all
+              bg-[#e0e5ec] shadow-[6px_6px_12px_#c3c7ce,-6px_-6px_12px_#ffffff]
+              hover:shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff]
+              text-[#6c63ff] hover:text-[#00bfa6]"
           >
             Login
-          </button>
+          </motion.button>
         </form>
 
         {message && (
-          <p
-            className={`mt-4 text-center text-sm ${
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className={`mt-6 text-center text-sm font-medium ${
               message.toLowerCase().includes("failed")
                 ? "text-red-500"
                 : "text-green-500"
             }`}
           >
             {message}
-          </p>
+          </motion.p>
         )}
-      </div>
+
+        {/* Additional Links */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8 }}
+          className="mt-6 text-center"
+        >
+          <p className="text-sm text-gray-600">
+            Don't have an account?{" "}
+            <a
+              href="/companyRegister"
+              className="text-[#6c63ff] hover:text-[#00bfa6] font-medium transition-colors"
+            >
+              Sign up here
+            </a>
+          </p>
+        </motion.div>
+      </motion.div>
     </div>
   );
 };

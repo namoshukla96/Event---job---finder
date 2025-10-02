@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { Context } from "../../Context";
 
 const UserLogin = () => {
   const [form, setForm] = useState({
@@ -8,7 +9,7 @@ const UserLogin = () => {
     password: "",
   });
   const navigate = useNavigate();
-
+  const { getuserToken } = useContext(Context);
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -16,7 +17,8 @@ const UserLogin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post(`http://localhost:2000/user/login`, form);
+      const res = await axios.post(`http://localhost:2000/user/login`, form);
+      getuserToken(res.data.token);
       navigate("/userLanding");
     } catch (err) {
       console.log(err);
@@ -24,13 +26,14 @@ const UserLogin = () => {
   };
 
   return (
-    <div className="flex w-screen items-center justify-center min-h-screen bg-gradient-to-br from-blue-300 via-indigo-300 to-purple-300 p-4">
-      <div className="bg-white/90 backdrop-blur-md shadow-2xl rounded-2xl p-8 w-full max-w-md">
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-6">
+    <div className="flex w-screen items-center justify-center min-h-screen bg-[#e0e5ec] p-4">
+      <div className="bg-[#e0e5ec] shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff] rounded-2xl p-8 w-full max-w-md">
+        <h2 className="text-3xl font-bold text-center text-[#6c63ff] mb-6">
           User Login
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Email */}
           <div>
             <label
               htmlFor="email"
@@ -46,10 +49,11 @@ const UserLogin = () => {
               value={form.email}
               onChange={handleChange}
               required
-              className="w-full mt-1 px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+              className="w-full mt-1 px-4 py-3 rounded-xl bg-[#e0e5ec] shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] border-none focus:outline-none focus:shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff] transition"
             />
           </div>
 
+          {/* Password */}
           <div>
             <label
               htmlFor="password"
@@ -65,13 +69,14 @@ const UserLogin = () => {
               value={form.password}
               onChange={handleChange}
               required
-              className="w-full mt-1 px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+              className="w-full mt-1 px-4 py-3 rounded-xl bg-[#e0e5ec] shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] border-none focus:outline-none focus:shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff] transition"
             />
           </div>
 
+          {/* Login Button */}
           <button
             type="submit"
-            className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-md transition transform hover:scale-[1.02]"
+            className="w-full py-3 mt-2 rounded-xl bg-[#e0e5ec] text-[#6c63ff] font-semibold shadow-[6px_6px_12px_#c3c7ce,-6px_-6px_12px_#ffffff] hover:shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff] transition transform hover:scale-[1.02]"
           >
             Login
           </button>
@@ -81,7 +86,7 @@ const UserLogin = () => {
           Don’t have an account?{" "}
           <span
             onClick={() => navigate("/userRegistration")}
-            className="text-indigo-600 font-medium cursor-pointer hover:underline"
+            className="text-[#6c63ff] font-medium cursor-pointer hover:underline"
           >
             Register here
           </span>

@@ -1,10 +1,16 @@
 import React, { useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Context } from "../../Context";
 import { motion } from "framer-motion";
 
 const UserNavbar = () => {
-  const { user } = useContext(Context);
+  const { user, Userlogout } = useContext(Context);
+  const navigate = useNavigate();
+
+  const logout = async () => {
+    await Userlogout();
+    await navigate("/userLogin");
+  };
 
   return (
     <motion.nav
@@ -29,7 +35,15 @@ const UserNavbar = () => {
         <NavLink to="/allJobs">All Jobs</NavLink>
         <NavLink to={`/userApplied/${user?._id}`}>Applied Jobs</NavLink>
         <NavLink to={`/profile/${user?._id}`}>Profile</NavLink>
-        <NavLink to="/logout">Logout</NavLink>
+        <button
+          className="relative px-4 py-2 rounded-xl text-[#333] font-medium
+               bg-[#e0e5ec] shadow-[4px_4px_8px_#c3c7ce,-4px_-4px_8px_#ffffff]
+               hover:shadow-[inset_4px_4px_8px_#c3c7ce,inset_-4px_-4px_8px_#ffffff] 
+               transition duration-300 hover:text-[#6c63ff]"
+          onClick={() => logout()}
+        >
+          Logout
+        </button>
       </div>
     </motion.nav>
   );

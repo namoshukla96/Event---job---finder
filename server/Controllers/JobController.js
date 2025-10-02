@@ -19,6 +19,7 @@ const applyJob = async (req,res) => {
     try {
         const {id} = req.params
         const {userId}= req.body
+        
      
            
     } catch (error) {

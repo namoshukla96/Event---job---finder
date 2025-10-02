@@ -62,15 +62,15 @@ const UserRegistration = () => {
   };
 
   return (
-    <div className="flex w-screen items-center justify-center min-h-screen bg-gradient-to-br from-blue-300 via-indigo-300 to-purple-300 p-4">
+    <div className="flex w-screen items-center justify-center min-h-screen bg-[#e0e5ec] p-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-white shadow-xl rounded-2xl p-8 w-full max-w-lg space-y-5"
+        className="bg-[#e0e5ec] shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff] rounded-2xl p-8 w-full max-w-lg space-y-5"
       >
         {/* Avatar Upload */}
         <div className="flex flex-col items-center">
           <div className="relative">
-            <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-indigo-500 shadow-lg ring-4 ring-indigo-200">
+            <div className="w-32 h-32 rounded-full overflow-hidden shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] border-none">
               {form.preview ? (
                 <img
                   src={form.preview}
@@ -78,14 +78,14 @@ const UserRegistration = () => {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-gray-400 bg-gray-200 text-sm">
+                <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">
                   No Image
                 </div>
               )}
             </div>
             <label
               htmlFor="avatarInput"
-              className="absolute bottom-2 right-2 bg-indigo-500 text-white p-2 rounded-full cursor-pointer hover:bg-indigo-600 transition duration-200 shadow-md"
+              className="absolute bottom-2 right-2 bg-[#6c63ff] text-white p-2 rounded-full cursor-pointer hover:bg-[#5950d4] transition duration-200 shadow-md"
             >
               <FaCamera />
             </label>
@@ -98,7 +98,7 @@ const UserRegistration = () => {
               className="hidden"
             />
           </div>
-          <h2 className="text-2xl font-bold mt-4 text-gray-800">
+          <h2 className="text-2xl font-bold mt-4 text-[#6c63ff]">
             User Registration
           </h2>
           <p className="text-gray-500 text-sm">Create your account</p>
@@ -141,8 +141,8 @@ const UserRegistration = () => {
               placeholder={field.placeholder}
               value={form[field.name]}
               onChange={handleChange}
-              className="border text-zinc-700 p-3 w-full rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none transition"
               required
+              className="w-full p-3 rounded-xl bg-[#e0e5ec] shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] focus:outline-none focus:shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff] transition"
             />
           </div>
         ))}
@@ -155,8 +155,8 @@ const UserRegistration = () => {
             placeholder="Tell us about yourself"
             value={form.about}
             onChange={handleChange}
-            className="border text-zinc-700 p-3 w-full rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none transition"
             required
+            className="w-full p-3 rounded-xl bg-[#e0e5ec] shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] focus:outline-none focus:shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff] transition"
           />
         </div>
 
@@ -168,8 +168,8 @@ const UserRegistration = () => {
             placeholder="React, MongoDB, etc.."
             value={form.skills}
             onChange={handleChange}
-            className="border text-zinc-700 p-3 w-full rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none transition"
             required
+            className="w-full p-3 rounded-xl bg-[#e0e5ec] shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] focus:outline-none focus:shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff] transition"
           />
         </div>
 
@@ -181,7 +181,7 @@ const UserRegistration = () => {
           <div className="flex items-center gap-3">
             <label
               htmlFor="pdfInput"
-              className="flex items-center gap-2 bg-indigo-500 text-white px-4 py-2 rounded-lg cursor-pointer hover:bg-indigo-600 transition shadow-md"
+              className="flex items-center gap-2 bg-[#6c63ff] text-white px-4 py-2 rounded-lg cursor-pointer hover:bg-[#5950d4] transition shadow-md"
             >
               <FaPaperclip /> Attach PDF
             </label>
@@ -202,7 +202,7 @@ const UserRegistration = () => {
         {/* Submit */}
         <button
           type="submit"
-          className="bg-indigo-500 text-white py-3 px-6 rounded-lg w-full hover:bg-indigo-600 transition duration-200 font-semibold shadow-lg"
+          className="w-full py-3 mt-2 rounded-xl bg-[#e0e5ec] text-[#6c63ff] font-semibold shadow-[6px_6px_12px_#c3c7ce,-6px_-6px_12px_#ffffff] hover:shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff] transition transform hover:scale-[1.02]"
         >
           Register
         </button>

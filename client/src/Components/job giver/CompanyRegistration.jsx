@@ -37,17 +37,24 @@ const CompanyRegistration = () => {
   };
 
   return (
-    <div className="flex w-screen items-center justify-center min-h-screen bg-gradient-to-br from-blue-300 via-indigo-300 to-purple-300 p-4">
+    <div className="flex items-center justify-center min-h-screen bg-[#e0e5ec] text-[#333] p-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-white shadow-lg rounded-lg p-6 w-full max-w-md space-y-4"
+        className="rounded-3xl p-8 w-full max-w-lg
+          bg-[#e0e5ec] shadow-[10px_10px_20px_#c3c7ce,-10px_-10px_20px_#ffffff]
+          hover:shadow-[inset_8px_8px_16px_#c3c7ce,inset_-8px_-8px_16px_#ffffff] 
+          transition"
       >
         {/* Header with icon */}
-        <div className="flex flex-col items-center mb-4">
-          <div className="bg-purple-500 p-4 rounded-full shadow-md">
-            <FaBuilding className="text-white text-3xl" />
+        <div className="flex flex-col items-center mb-6">
+          <div
+            className="w-16 h-16 flex items-center justify-center rounded-full
+            bg-[#e0e5ec] text-[#6c63ff]
+            shadow-[6px_6px_12px_#c3c7ce,-6px_-6px_12px_#ffffff]"
+          >
+            <FaBuilding className="text-3xl" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-700 mt-2">
+          <h2 className="text-3xl font-extrabold text-center mt-4 bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text">
             Company Registration
           </h2>
         </div>
@@ -59,7 +66,8 @@ const CompanyRegistration = () => {
           placeholder="Company Name"
           value={form.companyName}
           onChange={handleChange}
-          className="border p-2 w-full rounded focus:ring-2 focus:ring-purple-400 outline-none"
+          className="w-full mb-4 px-4 py-3 rounded-xl bg-[#e0e5ec] border-none text-[#333]
+            shadow-[inset_4px_4px_8px_#c3c7ce,inset_-4px_-4px_8px_#ffffff] focus:outline-none focus:ring-2 focus:ring-[#6c63ff]"
           required
         />
 
@@ -70,7 +78,8 @@ const CompanyRegistration = () => {
           placeholder="Email"
           value={form.email}
           onChange={handleChange}
-          className="border text-gray-700 p-2 w-full rounded focus:ring-2 focus:ring-purple-400 outline-none"
+          className="w-full mb-4 px-4 py-3 rounded-xl bg-[#e0e5ec] border-none text-[#333]
+            shadow-[inset_4px_4px_8px_#c3c7ce,inset_-4px_-4px_8px_#ffffff] focus:outline-none focus:ring-2 focus:ring-[#6c63ff]"
           required
         />
 
@@ -81,7 +90,8 @@ const CompanyRegistration = () => {
           placeholder="Password"
           value={form.password}
           onChange={handleChange}
-          className="border text-gray-700 p-2 w-full rounded focus:ring-2 focus:ring-purple-400 outline-none"
+          className="w-full mb-4 px-4 py-3 rounded-xl bg-[#e0e5ec] border-none text-[#333]
+            shadow-[inset_4px_4px_8px_#c3c7ce,inset_-4px_-4px_8px_#ffffff] focus:outline-none focus:ring-2 focus:ring-[#6c63ff]"
           required
         />
 
@@ -92,7 +102,8 @@ const CompanyRegistration = () => {
           placeholder="Website"
           value={form.website}
           onChange={handleChange}
-          className="border text-gray-700 p-2 w-full rounded focus:ring-2 focus:ring-purple-400 outline-none"
+          className="w-full mb-4 px-4 py-3 rounded-xl bg-[#e0e5ec] border-none text-[#333]
+            shadow-[inset_4px_4px_8px_#c3c7ce,inset_-4px_-4px_8px_#ffffff] focus:outline-none focus:ring-2 focus:ring-[#6c63ff]"
         />
 
         {/* Phone */}
@@ -102,7 +113,8 @@ const CompanyRegistration = () => {
           placeholder="Phone"
           value={form.phone}
           onChange={handleChange}
-          className="border text-gray-700 p-2 w-full rounded focus:ring-2 focus:ring-purple-400 outline-none"
+          className="w-full mb-4 px-4 py-3 rounded-xl bg-[#e0e5ec] border-none text-[#333]
+            shadow-[inset_4px_4px_8px_#c3c7ce,inset_-4px_-4px_8px_#ffffff] focus:outline-none focus:ring-2 focus:ring-[#6c63ff]"
           required
         />
 
@@ -112,21 +124,25 @@ const CompanyRegistration = () => {
           placeholder="About"
           value={form.about}
           onChange={handleChange}
-          className="border text-gray-700 p-2 w-full rounded focus:ring-2 focus:ring-purple-400 outline-none"
+          className="w-full mb-6 px-4 py-3 rounded-xl bg-[#e0e5ec] border-none text-[#333] resize-none
+            shadow-[inset_4px_4px_8px_#c3c7ce,inset_-4px_-4px_8px_#ffffff] focus:outline-none focus:ring-2 focus:ring-[#6c63ff]"
+          rows="3"
           required
         />
 
         {/* Submit */}
         <button
           type="submit"
-          className="bg-purple-500 text-white py-2 px-4 rounded w-full hover:bg-purple-600 transition duration-200"
+          className="w-full py-3 rounded-full bg-[#e0e5ec] text-[#00bfa6] font-semibold
+            shadow-[6px_6px_12px_#c3c7ce,-6px_-6px_12px_#ffffff]
+            hover:text-[#6c63ff] hover:shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] transition"
         >
           Register
         </button>
 
         {/* Message */}
         {message && (
-          <p className="text-center text-sm mt-2 text-gray-600">{message}</p>
+          <p className="text-center text-sm mt-4 text-[#6c63ff]">{message}</p>
         )}
       </form>
     </div>
