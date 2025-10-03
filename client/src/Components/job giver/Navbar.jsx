@@ -39,7 +39,7 @@ const Navbar = () => {
         className="text-xl font-bold tracking-wide flex items-center group"
       >
         <span className="bg-gradient-to-r from-[#6c63ff] to-[#00bfa6] bg-clip-text text-transparent">
-          TalentHub
+          EventEase
         </span>
         <span
           className="ml-2 text-xs px-2 py-1 rounded-full

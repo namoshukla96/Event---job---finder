@@ -27,7 +27,7 @@ const UserNavbar = () => {
                    bg-gradient-to-r from-[#6c63ff] to-[#00bfa6] bg-clip-text text-transparent
                    hover:opacity-80 transition"
       >
-        EventEase Company
+        EventEase
       </Link>
 
       {/* Links */}

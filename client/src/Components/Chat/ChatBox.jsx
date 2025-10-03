@@ -3,7 +3,9 @@ import { IoSend } from "react-icons/io5";
 import { CgAttachment } from "react-icons/cg";
 import { Context } from "../../Context";
 import SideBar from "./SideBar";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { IoMdArrowRoundBack } from "react-icons/io";
+import { motion } from "framer-motion";
 
 function ChatBox() {
   const { socket, user, company } = useContext(Context);
@@ -13,6 +15,7 @@ function ChatBox() {
   const [form, setForm] = useState({ text: "", file: null, preview: "" });
   const [currentSender, setCurrentSender] = useState(null);
   const messagesEndRef = useRef(null);
+  const navigate = useNavigate();
 
   // Set current sender once user or company data is loaded
   useEffect(() => {
@@ -53,8 +56,6 @@ function ChatBox() {
     }
   }, [socket, currentSender, id, type]);
 
-  // --- FIX 1: RESTORED FILE HANDLING LOGIC ---
-
   // Convert file to Base64
   const toBase64 = (file) =>
     new Promise((resolve, reject) => {
@@ -73,7 +74,6 @@ function ChatBox() {
 
   // Send message
   const handleSend = async () => {
-    // FIX 2: Corrected the guard clause to allow sending files without text
     if (!currentSender?.id || (!form.text.trim() && !form.file)) {
       return;
     }
@@ -82,7 +82,6 @@ function ChatBox() {
       return;
     }
 
-    // FIX 3: Restored the logic to process the file
     let fileData = null;
     if (form.file) {
       fileData = await toBase64(form.file);
@@ -92,7 +91,6 @@ function ChatBox() {
       sender: currentSender,
       receiver: { id, model: type },
       text: form.text,
-      // FIX 4: Correctly add attachment data to the payload
       attachments: form.file
         ? { file: fileData, fileName: form.file.name, fileType: form.file.type }
         : null,
@@ -103,87 +101,174 @@ function ChatBox() {
   };
 
   return (
-    <div className="p-4 flex justify-around bg-[#0d2038] min-h-screen">
-      <SideBar />
-      <div className="flex flex-col justify-between w-[65vw] h-[90vh] bg-[#122a47] rounded-2xl shadow-lg p-4">
-        <div className="flex-1 overflow-y-auto space-y-3 pr-2">
-          {chats.map((chat, index) => {
-            const isOwn = chat.sender?.id === currentSender?.id;
-            return (
-              <div
-                key={index}
-                className={`flex flex-col ${
-                  isOwn ? "items-end" : "items-start"
-                }`}
-              >
-                {/* NOTE: You'll need to add rendering logic for attachments here */}
-                {chat?.chat && (
-                  <p
-                    className={`px-4 py-2 rounded-xl max-w-sm shadow ${
-                      isOwn
-                        ? "bg-[#53eafd] text-[#0d2038]"
-                        : "bg-[#1a365d] text-white"
-                    }`}
-                  >
-                    {chat.chat}
-                  </p>
-                )}
+    <div
+      className="flex flex-col justify-between w- screen  max-h-[90vh] 
+              bg-[#e0e5ec] rounded-2xl 
+              shadow-[6px_6px_12px_#c3c7ce,-6px_-6px_12px_#ffffff] 
+              p-4 border border-[#e0e5ec]"
+    >
+      {/* 🔹 Chat Header with Back button */}
+      <div className="flex items-center justify-between mb-2">
+        <button
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl 
+                 text-[#53eafd] font-semibold 
+                 bg-[#e0e5ec] border border-[#53eafd]/30 
+                 shadow-[3px_3px_6px_#0b1a2e,-3px_-3px_6px_#1b3a5e]
+                 hover:bg-[#e0e5ec] hover:text-[#53eafd] transition duration-300"
+        >
+          <IoMdArrowRoundBack className="text-lg" />
+          Back
+        </button>
 
-                {chat.attachments &&
-                  chat.attachments.map((file, index) => (
-                    <div key={index}>
-                      <img
-                        className="rounded-lg object-cover w-[10vw] h-[15vh] cursor-pointer hover:opacity-90"
-                        src={file.url}
-                        alt={file.fileName}
-                      />
-                    </div>
-                  ))}
-              </div>
-            );
-          })}
-          <div ref={messagesEndRef} />
-        </div>
+        <h2 className="text-[#333] font-bold text-lg">Chat Room</h2>
+      </div>
 
-        {/* This preview block will now work */}
-        {form.preview && (
-          <div className="mt-2 p-2 bg-[#0d2038] rounded-lg self-start">
-            <img
-              src={form.preview}
-              alt="preview"
-              className="w-20 h-20 object-cover rounded"
-            />
-            <button
-              onClick={() => setForm({ ...form, file: null, preview: "" })}
-              className="text-red-500 hover:text-red-700 text-xs mt-1"
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="p-4 flex justify-around bg-[#e0e5ec] min-h-screen"
+      >
+        <SideBar />
+        <div
+          className="flex flex-col justify-between w-[65vw] h-[90vh] 
+                    bg-[#e0e5ec] rounded-2xl 
+                    shadow-[6px_6px_12px_#c3c7ce,-6px_-6px_12px_#ffffff] 
+                    p-4 border border-[#e0e5ec]"
+        >
+          {/* Messages Container */}
+          <div className="flex-1 overflow-y-auto space-y-3 pr-2">
+            {chats.map((chat, index) => {
+              const isOwn = chat.sender?.id === currentSender?.id;
+              return (
+                <div
+                  key={index}
+                  className={`flex flex-col ${
+                    isOwn ? "items-end" : "items-start"
+                  }`}
+                >
+                  {/* Text Messages */}
+                  {chat?.chat && (
+                    <p
+                      className={`px-4 py-2 rounded-xl max-w-sm 
+                              shadow-[4px_4px_8px_#c3c7ce,-4px_-4px_8px_#ffffff]
+                              border border-[#e0e5ec]
+                              ${
+                                isOwn
+                                  ? "bg-gradient-to-r from-[#6c63ff] to-[#00bfa6] text-white"
+                                  : "bg-[#e0e5ec] text-[#333]"
+                              }`}
+                    >
+                      {chat.chat}
+                    </p>
+                  )}
+
+                  {/* File Attachments */}
+                  {chat.attachments &&
+                    chat.attachments.map((file, index) => (
+                      <div key={index} className="mt-2">
+                        <img
+                          className="rounded-xl object-cover w-[10vw] h-[15vh] cursor-pointer 
+                                  shadow-[4px_4px_8px_#c3c7ce,-4px_-4px_8px_#ffffff]
+                                  border border-[#e0e5ec]
+                                  hover:shadow-[inset_4px_4px_8px_#c3c7ce,inset_-4px_-4px_8px_#ffffff] 
+                                  transition duration-300"
+                          src={file.url}
+                          alt={file.fileName}
+                        />
+                      </div>
+                    ))}
+                </div>
+              );
+            })}
+            <div ref={messagesEndRef} />
+          </div>
+
+          {/* File Preview */}
+          {form.preview && (
+            <div
+              className="mt-2 p-3 bg-[#e0e5ec] rounded-xl self-start
+                        shadow-[4px_4px_8px_#c3c7ce,-4px_-4px_8px_#ffffff]
+                        border border-[#e0e5ec]"
             >
-              Remove
+              <img
+                src={form.preview}
+                alt="preview"
+                className="w-20 h-20 object-cover rounded-lg
+                        shadow-[3px_3px_6px_#c3c7ce,-3px_-3px_6px_#ffffff]"
+              />
+              <button
+                onClick={() => setForm({ ...form, file: null, preview: "" })}
+                className="text-[#ff6b6b] hover:text-[#ff5252] text-xs mt-2 font-medium
+                        px-2 py-1 rounded-lg
+                        bg-[#e0e5ec] 
+                        shadow-[3px_3px_6px_#c3c7ce,-3px_-3px_6px_#ffffff]
+                        hover:shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff] 
+                        transition duration-300"
+              >
+                Remove
+              </button>
+            </div>
+          )}
+
+          {/* Input Area */}
+          <div
+            className="flex items-center space-x-3 mt-4 
+                      bg-[#e0e5ec] p-3 rounded-2xl
+                      shadow-[4px_4px_8px_#c3c7ce,-4px_-4px_8px_#ffffff]
+                      border border-[#e0e5ec]"
+          >
+            {/* Attachment Button */}
+            <label
+              className="cursor-pointer 
+                          text-[#6c63ff] 
+                          p-2 rounded-xl
+                          bg-[#e0e5ec]
+                          shadow-[3px_3px_6px_#c3c7ce,-3px_-3px_6px_#ffffff]
+                          hover:shadow-[inset_3px_3px_6px_#c3c7ce,inset_-3px_-3px_6px_#ffffff] 
+                          hover:text-[#00bfa6]
+                          transition duration-300"
+            >
+              <CgAttachment size={22} />
+              <input
+                type="file"
+                onChange={handleFileChange}
+                className="hidden"
+              />
+            </label>
+
+            {/* Text Input */}
+            <input
+              type="text"
+              value={form.text}
+              onChange={(e) => setForm({ ...form, text: e.target.value })}
+              placeholder="Type a message..."
+              className="flex-1 outline-none px-4 py-3 rounded-xl 
+                      bg-[#e0e5ec] text-[#333] placeholder-gray-500
+                      shadow-[inset_4px_4px_8px_#c3c7ce,inset_-4px_-4px_8px_#ffffff]
+                      border border-[#e0e5ec]
+                      focus:shadow-[inset_6px_6px_12px_#c3c7ce,inset_-6px_-6px_12px_#ffffff] 
+                      transition duration-300"
+              onKeyPress={(e) => e.key === "Enter" && handleSend()}
+            />
+
+            {/* Send Button */}
+            <button
+              onClick={handleSend}
+              className="p-3 rounded-xl 
+                      bg-gradient-to-r from-[#6c63ff] to-[#00bfa6] 
+                      text-white font-medium
+                      shadow-[4px_4px_8px_#c3c7ce,-4px_-4px_8px_#ffffff]
+                      hover:shadow-[inset_4px_4px_8px_#6c63ff,inset_-4px_-4px_8px_#00bfa6] 
+                      hover:scale-105
+                      transition duration-300"
+            >
+              <IoSend size={20} />
             </button>
           </div>
-        )}
-
-        <div className="flex items-center space-x-3 mt-4 bg-[#0d2038] border border-[#53eafd]/40 p-3 rounded-full shadow-lg">
-          <label className="cursor-pointer text-[#53eafd] hover:text-white transition">
-            <CgAttachment size={22} />
-            {/* FIX 5: Restored the onChange handler */}
-            <input type="file" onChange={handleFileChange} className="hidden" />
-          </label>
-          <input
-            type="text"
-            value={form.text}
-            onChange={(e) => setForm({ ...form, text: e.target.value })}
-            placeholder="Type a message..."
-            className="flex-1 outline-none px-4 py-2 rounded-full bg-[#122a47] text-white placeholder-gray-400"
-            onKeyPress={(e) => e.key === "Enter" && handleSend()}
-          />
-          <button
-            onClick={handleSend}
-            className="bg-[#53eafd] text-[#0d2038] p-3 rounded-full hover:bg-white hover:text-[#0d2038] transition"
-          >
-            <IoSend size={20} />
-          </button>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
