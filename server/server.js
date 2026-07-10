@@ -1,5 +1,5 @@
 require("dotenv").config()
-
+console.log(process.env.MONGODB_URL);
 const express = require("express")
 
 const connection = require("./db/db")
